@@ -20,7 +20,7 @@
 <br>
 
 <p align="center">
-  <img src="./assets/terminal.svg" width="100%" alt="ashton@cebu terminal" />
+  <img src="./terminal.svg" width="100%" alt="ashton@cebu terminal" />
 </p>
 
 ---
