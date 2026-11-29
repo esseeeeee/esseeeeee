@@ -50,11 +50,12 @@
 
 | `pid` | repo | about | stack |
 |:---:|---|---|:---:|
-| `001` | [**JAVA-CALCULATOR**](https://github.com/esseeeeee/JAVA-CALCULATOR) | calculator with arithmetic operations | `java` |
-| `002` | [**SETZ**](https://github.com/esseeeeee/SETZ) | C programming project | `c` |
-| `003` | [**validationform.io**](https://github.com/esseeeeee/validationform.io) | form that validates user input | `html` `css` |
-| `004` | [**One-Piece-HTML**](https://github.com/esseeeeee/One-Piece-HTML) | themed multi-section web page | `html` `css` |
-| `005` | [**minical.github.io**](https://github.com/esseeeeee/minical.github.io) | small web project on GitHub Pages | `html` |
+| `001` | [**Jack-n-Poy**](https://github.com/esseeeeee/Jack-n-Poy) | rock-paper-scissors (jack-en-poy) desktop game vs the computer | `java` `swing` |
+| `002` | [**JAVA-CALCULATOR**](https://github.com/esseeeeee/JAVA-CALCULATOR) | GUI calculator built with an interface + subclass design | `java` `swing` |
+| `003` | [**MELODIFY**](https://github.com/esseeeeee/MELODIFY) | music library app: search, genre filters, playlists, song pages | `react` `vite` `tailwind` |
+| `004` | [**PrintQueue**](https://github.com/esseeeeee/PrintQueue-Ruiz-Ashton-G5) | student printing & document pickup portal with role-based dashboards | `django` `python` `supabase` |
+| `005` | [**SHROME**](https://github.com/esseeeeee/SHROME) | clothing brand website with product filters, quick view and bag counter | `react` `css` |
+| `006` | [**OOP2D-Game**](https://github.com/M0BIUS1/OOP2D-Game) | 2D tile-based game built with a team for OOP class | `java` |
 
 ### `> top --user esseeeeee`
 
