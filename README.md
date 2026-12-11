@@ -13,13 +13,13 @@
 <br>
 
 <p align="center">
-  <img src="./terminal.svg" width="100%" alt="ashton@cebu terminal" />
+  <img src="./assets/term-intro.svg" width="100%" alt="ashton@cebu terminal" />
 </p>
 
 ---
 
 <p align="center">
-  <img width="100%" src="./assets/term-whoami.svg" alt="$ cat whoami.json: Ashton N. Ruiz, BS Information Technology @ Cebu Institute of Technology - University, Cebu City, open to work" />
+  <img width="100%" src="./assets/term-json.svg" alt="$ cat whoami.json: Ashton N. Ruiz, BS Information Technology @ Cebu Institute of Technology - University, Cebu City, open to work" />
 </p>
 
 ### `> ls ~/languages-and-tools --learned-in=university`
@@ -40,7 +40,7 @@
 | `006` | [**OOP2D-Game**](https://github.com/M0BIUS1/OOP2D-Game) | 2D tile-based game built with a team for OOP class | `java` |
 
 <p align="center">
-  <img width="100%" src="./assets/term-top.svg" alt="$ top --user esseeeeee: repos, stars, contributions, streak, top languages and a 52-week activity grid" />
+  <img width="100%" src="./assets/term-stats.svg" alt="$ top --user esseeeeee: repos, stars, contributions, streak, top languages and a 52-week activity grid" />
 </p>
 
 ---

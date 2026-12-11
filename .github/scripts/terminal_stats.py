@@ -13,7 +13,7 @@ import sys
 import urllib.request
 
 USER = os.environ.get("STATS_USER", "esseeeeee")
-OUT = sys.argv[1] if len(sys.argv) > 1 else "assets/term-top.svg"
+OUT = sys.argv[1] if len(sys.argv) > 1 else "assets/term-stats.svg"
 TOKEN = os.environ.get("GITHUB_TOKEN", "")
 
 GREEN = "#00ff41"

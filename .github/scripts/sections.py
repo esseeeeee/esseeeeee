@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate the README's terminal-window sections into assets/.
 
-    assets/term-whoami.svg     $ cat whoami.json
+    assets/term-json.svg       $ cat whoami.json
     assets/term-stack.svg      $ ls ~/languages-and-tools --learned-in=university
     assets/term-projects.svg   $ ./projects --featured
 
@@ -92,7 +92,7 @@ def projects():
 
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
-    for name, fn in (("term-whoami.svg", whoami),):
+    for name, fn in (("term-json.svg", whoami),):
         with open(os.path.join(OUT, name), "w", encoding="utf-8", newline="\n") as f:
             f.write(fn())
         print("wrote", os.path.join(OUT, name))
