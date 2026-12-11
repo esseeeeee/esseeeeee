@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate the README's terminal-window sections into assets/.
 
-    assets/term-json.svg       $ cat whoami.json
+    assets/sv-json.svg         $ cat whoami.json
     assets/term-stack.svg      $ ls ~/languages-and-tools --learned-in=university
     assets/term-projects.svg   $ ./projects --featured
 
@@ -16,7 +16,7 @@ from term import C, heading, render  # noqa: E402
 OUT = "assets"
 
 P = C["punct"]          # punctuation
-KEY = "#00ff41"         # JSON keys
+KEY = "#ff1f3d"         # JSON keys
 STR = C["out"]          # JSON strings
 
 WHOAMI = [
@@ -70,7 +70,7 @@ def whoami():
 def stack():
     steps = [("cmd", "ls ~/languages-and-tools --learned-in=university")]
     for folder, items in STACK:
-        line = [(f"{folder:<13}", "#3fb7ff")]
+        line = [(f"{folder:<13}", "#2ec5ff")]
         for name, color in items:
             line += [("■ ", color), (f"{name}  ", C["out"])]
         steps.append(("out", line))
@@ -82,22 +82,22 @@ def projects():
     steps = [("cmd", "./projects --featured")]
     head = f"{'PID':<5}{'REPO':<17}{'ABOUT':<47}STACK"
     steps.append(("out", [(head, C["muted"])]))
-    steps.append(("out", [("─" * 92, "#1f3d24")]))
+    steps.append(("out", [("─" * 92, "#4a1019")]))
     for pid, repo, about, tech in PROJECTS:
         steps.append(("out", [(f"{pid:<5}", C["muted"]), (f"{repo:<17}", C["user"]),
-                              (f"{about:<47}", C["out"]), (tech, "#bf5af2")]))
+                              (f"{about:<47}", C["out"]), (tech, "#ff4d6a")]))
     steps.append(("out", [(f"[ OK ] {len(PROJECTS)} projects loaded — links below", C["green"])]))
     return render(steps, "Featured projects: " + ", ".join(p[1] for p in PROJECTS), "./projects --featured")
 
 
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
-    for name, fn in (("term-json.svg", whoami),):
+    for name, fn in (("sv-json.svg", whoami),):
         with open(os.path.join(OUT, name), "w", encoding="utf-8", newline="\n") as f:
             f.write(fn())
         print("wrote", os.path.join(OUT, name))
-    for name, cmd in (("h-lang.svg", "ls ~/languages-and-tools --learned-in=university"),
-                      ("h-proj.svg", "./projects --featured")):
+    for name, cmd in (("sv-h-lang.svg", "ls ~/languages-and-tools --learned-in=university"),
+                      ("sv-h-proj.svg", "./projects --featured")):
         with open(os.path.join(OUT, name), "w", encoding="utf-8", newline="\n") as f:
             f.write(heading(cmd))
         print("wrote", os.path.join(OUT, name))

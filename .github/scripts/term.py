@@ -15,8 +15,8 @@ SIZE, LH, CHAR_W = 15, 24, 8.25
 X0, Y0 = 26, 78
 
 C = {
-    "user": "#5ac8fa", "punct": "#8e8e93", "tilde": "#bf5af2", "cmd": "#00ff41",
-    "out": "#d1ffd9", "green": "#00ff41", "dim": "#7d8a7f", "muted": "#8e8e93",
+    "user": "#2ec5ff", "punct": "#8e8e93", "tilde": "#ff4d6a", "cmd": "#ff1f3d",
+    "out": "#f4f1f2", "green": "#ff1f3d", "dim": "#8c8088", "muted": "#8e8e93",
 }
 
 TYPE_DELAY, PER_CHAR, LINE_GAP, HOLD = 0.25, 0.05, 0.11, 7.0
@@ -38,7 +38,7 @@ def title_bar(cmd):
     text = "> " + cmd
     w = len(text) * 7.8 + 20
     x = W / 2 - w / 2
-    return (f'<rect x="{x:.1f}" y="10" width="{w:.1f}" height="22" rx="6" fill="#262c26"/>'
+    return (f'<rect x="{x:.1f}" y="10" width="{w:.1f}" height="22" rx="6" fill="#2a1a1e"/>'
             f'<text x="{W / 2}" y="26" fill="#e6edf3" font-size="14" font-weight="700" text-anchor="middle" '
             f'font-family="{FONT}" xml:space="preserve">{html.escape(text)}</text>')
 
@@ -94,10 +94,10 @@ def render(steps, label, title):
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="{html.escape(label)}">
 <title>{html.escape(label)}</title>
 <defs>{defs_s}
-<linearGradient id="scan" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#00ff41" stop-opacity="0"/><stop offset=".5" stop-color="#00ff41" stop-opacity=".06"/><stop offset="1" stop-color="#00ff41" stop-opacity="0"/></linearGradient>
+<linearGradient id="scan" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff1f3d" stop-opacity="0"/><stop offset=".5" stop-color="#ff1f3d" stop-opacity=".06"/><stop offset="1" stop-color="#ff1f3d" stop-opacity="0"/></linearGradient>
 <pattern id="lines" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="2" fill="#000" opacity=".18"/></pattern></defs>
-<rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="12" fill="#0a0e0a" stroke="#1f3d24" stroke-width="2"/>
-<path d="M1 13 a12 12 0 0 1 12 -12 H{W - 13} a12 12 0 0 1 12 12 V40 H1Z" fill="#161b16"/>
+<rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="12" fill="#0b090b" stroke="#4a1019" stroke-width="2"/>
+<path d="M1 13 a12 12 0 0 1 12 -12 H{W - 13} a12 12 0 0 1 12 12 V40 H1Z" fill="#171215"/>
 <circle cx="26" cy="21" r="6.5" fill="#ff5f57"/><circle cx="48" cy="21" r="6.5" fill="#febc2e"/><circle cx="70" cy="21" r="6.5" fill="#28c840"/>
 {title_bar(title)}
 <g style="white-space:pre" xml:space="preserve" font-family="{FONT}" font-size="{SIZE}">{body_s}</g>
@@ -128,11 +128,11 @@ def heading(cmd, start=0.3, per_char=0.06, hold=5.0):
             f'role="img" aria-label="{html.escape(text)}"><title>{html.escape(text)}</title>'
             f'<defs><clipPath id="type"><rect x="{x0 - 2}" y="0" height="{h}" width="0">'
             f'<animate attributeName="width" values="{vals}" {anim}/></rect></clipPath></defs>'
-            f'<rect x="0" y="2" width="{w:.0f}" height="{h - 4}" rx="7" fill="#1b211b" stroke="#1f3d24"/>'
-            f'<text x="{x0}" y="{h / 2 + 7}" clip-path="url(#type)" fill="#00ff41" font-size="{size}" font-weight="700" '
+            f'<rect x="0" y="2" width="{w:.0f}" height="{h - 4}" rx="7" fill="#1e1417" stroke="#4a1019"/>'
+            f'<text x="{x0}" y="{h / 2 + 7}" clip-path="url(#type)" fill="#ff1f3d" font-size="{size}" font-weight="700" '
             f'font-family="{FONT}" textLength="{n * cw:.0f}" lengthAdjust="spacingAndGlyphs" xml:space="preserve">'
             f'{_nb(text)}</text>'
-            f'<rect y="{h / 2 - 9}" width="10" height="20" fill="#00ff41" x="{x0 + 1}">'
+            f'<rect y="{h / 2 - 9}" width="10" height="20" fill="#ff1f3d" x="{x0 + 1}">'
             f'<animate attributeName="x" values="{cur}" {anim}/>'
             f'<animate attributeName="opacity" values="1;0" keyTimes="0;.5" calcMode="discrete" dur="1s" repeatCount="indefinite"/>'
             f'</rect></svg>\n')

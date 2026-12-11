@@ -13,16 +13,16 @@ import sys
 import urllib.request
 
 USER = os.environ.get("STATS_USER", "esseeeeee")
-OUT = sys.argv[1] if len(sys.argv) > 1 else "assets/term-stats.svg"
+OUT = sys.argv[1] if len(sys.argv) > 1 else "assets/sv-stats.svg"
 TOKEN = os.environ.get("GITHUB_TOKEN", "")
 
-GREEN = "#00ff41"
-DIM = "#1f7a35"
+GREEN = "#ff1f3d"
+DIM = "#8a1a2b"
 TEXT = "#c9d1d9"
 MUTED = "#6e7681"
-BG = "#0a0e0a"
-BORDER = "#1f3d24"
-LEVELS = ["#112117", "#0a4d1c", "#0b8a2e", "#00c932", "#00ff41"]
+BG = "#0b090b"
+BORDER = "#4a1019"
+LEVELS = ["#22121a", "#5e0e1b", "#b0142f", "#e0193a", "#ff1f3d"]
 FONT = "'Fira Code','JetBrains Mono',Consolas,'Courier New',monospace"
 
 
@@ -195,7 +195,7 @@ def render(user, repos, stars, langs, days):
         text(lx, ly, esc(name[:12]), row_t)
         for i in range(segs):
             parts.append(f'<rect x="{bar_x + i * (seg_w + seg_gap)}" y="{ly - 11}" width="{seg_w}" height="12" '
-                         f'fill="#173d22" opacity="0">{show(row_t)}</rect>')
+                         f'fill="#3d1219" opacity="0">{show(row_t)}</rect>')
         for i in range(filled):
             parts.append(f'<rect x="{bar_x + i * (seg_w + seg_gap)}" y="{ly - 11}" width="{seg_w}" height="12" '
                          f'fill="{GREEN}" opacity="0">{show(row_t + 0.05 + i * 0.035)}</rect>')
@@ -222,7 +222,7 @@ def render(user, repos, stars, langs, days):
         anim = ""
         if level:
             # flash bright as the scanner passes, then settle on the real level
-            anim = at("fill", [(0, LEVELS[0]), (lit, "#b6ffc8"), (lit + 0.12, LEVELS[level])])
+            anim = at("fill", [(0, LEVELS[0]), (lit, "#ffc2cc"), (lit + 0.12, LEVELS[level])])
         parts.append(f'<rect x="{x:.1f}" y="{y + row * (cell + gap)}" width="{cell}" height="{cell}" rx="2" '
                      f'fill="{fill}"><title>{date}: {n}</title>{anim}</rect>')
     parts.append("</g>")
@@ -265,23 +265,23 @@ def render(user, repos, stars, langs, days):
     style = f"""
     .t {{ font: 14px {FONT}; fill: {TEXT}; white-space: pre; }}
     .s {{ font-size: 12px; }}
-    .g {{ fill: {GREEN}; }} .b {{ fill: #3fb7ff; }} .m {{ fill: {MUTED}; }}
-    .pu {{ fill: #5ac8fa; }} .pm {{ fill: #8e8e93; }} .pt {{ fill: #bf5af2; }}
+    .g {{ fill: {GREEN}; }} .b {{ fill: #2ec5ff; }} .m {{ fill: {MUTED}; }}
+    .pu {{ fill: #2ec5ff; }} .pm {{ fill: #8e8e93; }} .pt {{ fill: #ff4d6a; }}
     .d {{ fill: {DIM}; }}
     """
     head = f"""<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Terminal-style GitHub stats for {esc(USER)}">
 <title>{esc(USER)} — GitHub stats</title>
 <defs>
   <pattern id="lines" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="2" fill="#000" opacity=".18"/></pattern>
-  <linearGradient id="band" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#00ff41" stop-opacity="0"/><stop offset=".5" stop-color="#00ff41" stop-opacity=".06"/><stop offset="1" stop-color="#00ff41" stop-opacity="0"/></linearGradient>
-  <radialGradient id="glow" cx="50%" cy="0%" r="80%"><stop offset="0" stop-color="#00ff41" stop-opacity=".07"/><stop offset="1" stop-color="#00ff41" stop-opacity="0"/></radialGradient>
+  <linearGradient id="band" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff1f3d" stop-opacity="0"/><stop offset=".5" stop-color="#ff1f3d" stop-opacity=".06"/><stop offset="1" stop-color="#ff1f3d" stop-opacity="0"/></linearGradient>
+  <radialGradient id="glow" cx="50%" cy="0%" r="80%"><stop offset="0" stop-color="#ff1f3d" stop-opacity=".07"/><stop offset="1" stop-color="#ff1f3d" stop-opacity="0"/></radialGradient>
 </defs>
 <style>{style}</style>
 <rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="12" fill="{BG}" stroke="{BORDER}" stroke-width="2"/>
 <rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="10" fill="url(#glow)"/>
-<path d="M1 13 a12 12 0 0 1 12 -12 H{W - 13} a12 12 0 0 1 12 12 V40 H1Z" fill="#161b16"/>
+<path d="M1 13 a12 12 0 0 1 12 -12 H{W - 13} a12 12 0 0 1 12 12 V40 H1Z" fill="#171215"/>
 <circle cx="26" cy="21" r="6.5" fill="#ff5f57"/><circle cx="48" cy="21" r="6.5" fill="#febc2e"/><circle cx="70" cy="21" r="6.5" fill="#28c840"/>
-<rect x="334.2" y="10" width="191.6" height="22" rx="6" fill="#262c26"/><text x="430.0" y="26" fill="#e6edf3" font-size="14" font-weight="700" text-anchor="middle" font-family="Consolas,Menlo,'DejaVu Sans Mono','Courier New',monospace" xml:space="preserve">&gt; top --user esseeeeee</text>
+<rect x="334.2" y="10" width="191.6" height="22" rx="6" fill="#2a1a1e"/><text x="430.0" y="26" fill="#e6edf3" font-size="14" font-weight="700" text-anchor="middle" font-family="Consolas,Menlo,'DejaVu Sans Mono','Courier New',monospace" xml:space="preserve">&gt; top --user esseeeeee</text>
 """
     tail = (f'<rect x="1" y="35" width="{W - 2}" height="{H - 36}" fill="url(#lines)" pointer-events="none"/>\n'
             f'<rect x="1" y="35" width="{W - 2}" height="120" fill="url(#band)" pointer-events="none">'
