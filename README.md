@@ -48,7 +48,7 @@
 <div align="center">
 
 ```diff
-+ [ SYSTEM ] connection secure. thanks for visiting.
+- [ SYSTEM ] connection secure. thanks for visiting.
 - [ EXIT ]   session terminated_
 ```
 
