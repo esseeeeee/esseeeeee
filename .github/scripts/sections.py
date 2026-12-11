@@ -92,7 +92,7 @@ def projects():
 
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
-    for name, fn in (("term-whoami.svg", whoami), ("term-stack.svg", stack), ("term-projects.svg", projects)):
+    for name, fn in (("term-whoami.svg", whoami),):
         with open(os.path.join(OUT, name), "w", encoding="utf-8", newline="\n") as f:
             f.write(fn())
         print("wrote", os.path.join(OUT, name))
