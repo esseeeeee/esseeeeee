@@ -1,56 +1,116 @@
 #!/usr/bin/env python3
-"""Generate ashton.svg: the name, typed out in green with a blinking cursor.
+"""Generate whoami.svg: a terminal prompt that types the name, with a small glitch.
 
-Run: python .github/scripts/banner.py ashton.svg
+    root@esseeeeee:~$ ASHTON N. RUIZ█
+
+Colours match the stats panel (assets/terminal-stats.svg). Every few seconds
+the name glitches briefly: RGB split, a jitter and a shifted slice.
+
+Run: python .github/scripts/banner.py whoami.svg
 """
 import base64
 import html
 import os
 import sys
 
+USER = "esseeeeee"
 NAME = "ASHTON N. RUIZ"
-OUT = sys.argv[1] if len(sys.argv) > 1 else "ashton.svg"
+OUT = sys.argv[1] if len(sys.argv) > 1 else "whoami.svg"
 
-W, H = 860, 170
-GREEN = "#00ff41"
+W, H = 860, 110
+PAD = 26
+GREEN, MUTED, BLUE, TEXT = "#00ff41", "#6e7681", "#3fb7ff", "#e6edf3"
 # Share Tech Mono (SIL OFL 1.1), embedded unmodified so it renders inside <img>
 FONT_FILE = os.path.join(os.path.dirname(__file__), "..", "fonts", "ShareTechMono-Regular.ttf")
 FONT = "'Share Tech Mono',Consolas,monospace"
-SIZE = 104
-CHAR_W = 800 / 14.5          # name stretched to ~800px wide
-START, PER_CHAR = 0.4, 0.08  # typing timing (seconds)
+
+PROMPT = f"root@{USER}:~$ "
+LINE = PROMPT + NAME
+CHAR_W = (W - 2 * PAD - 30) / len(LINE)   # leave room for the cursor
+SIZE = CHAR_W / 0.54
+START, PER_CHAR = 0.5, 0.085              # typing timing (seconds)
+GLITCH_CYCLE = 4.0
+BURSTS = [(0.70, 0.725), (0.745, 0.76), (0.92, 0.94)]  # fractions of the cycle
+
+
+def burst(on, off):
+    vals, keys = [off], ["0"]
+    for a, b in BURSTS:
+        vals += [on, off]
+        keys += [f"{a:.3f}", f"{b:.3f}"]
+    return ";".join(vals), ";".join(keys)
+
+
+def loop(attr, on, off, transform=False):
+    v, k = burst(on, off)
+    if transform:
+        return (f'<animateTransform attributeName="transform" type="translate" values="{v}" keyTimes="{k}" '
+                f'calcMode="discrete" dur="{GLITCH_CYCLE}s" repeatCount="indefinite"/>')
+    return (f'<animate attributeName="{attr}" values="{v}" keyTimes="{k}" calcMode="discrete" '
+            f'dur="{GLITCH_CYCLE}s" repeatCount="indefinite"/>')
+
+
+def line(x, y, name_fill, prompt_visible=True, extra=""):
+    """The full prompt line; glitch copies hide the prompt but keep its spacing."""
+    pv = "1" if prompt_visible else "0"
+    return (
+        f'<text x="{x:.1f}" y="{y:.1f}" font-family="{FONT}" font-size="{SIZE:.1f}" '
+        f'textLength="{len(LINE) * CHAR_W:.1f}" lengthAdjust="spacingAndGlyphs" xml:space="preserve"{extra}>'
+        f'<tspan fill="{GREEN}" fill-opacity="{pv}">root@{USER}</tspan>'
+        f'<tspan fill="{MUTED}" fill-opacity="{pv}">:</tspan>'
+        f'<tspan fill="{BLUE}" fill-opacity="{pv}">~</tspan>'
+        f'<tspan fill="{MUTED}" fill-opacity="{pv}">$ </tspan>'
+        f'<tspan fill="{name_fill}">{html.escape(NAME)}</tspan></text>'
+    )
 
 
 def build():
+    x0 = PAD
+    base = H / 2 + SIZE * 0.34
+    p_w = len(PROMPT) * CHAR_W
     n = len(NAME)
-    tw = n * CHAR_W
-    x0 = (W - tw - CHAR_W * 0.7) / 2
-    base = H / 2 + SIZE * 0.35
     end = START + n * PER_CHAR
 
-    widths = ";".join(f"{i * CHAR_W:.1f}" for i in range(n + 1))
+    widths = ";".join(f"{p_w + i * CHAR_W:.1f}" for i in range(n + 1))
     keys = ";".join(f"{i / n:.3f}" for i in range(n + 1))
-    cursor_x = ";".join(f"{x0 + i * CHAR_W + 4:.1f}" for i in range(n + 1))
+    cursor_x = ";".join(f"{x0 + p_w + i * CHAR_W + 2:.1f}" for i in range(n + 1))
+    name_x = x0 + p_w
+    name_w = n * CHAR_W
 
     font_b64 = base64.b64encode(open(FONT_FILE, "rb").read()).decode()
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="{html.escape(NAME)}">
+    slice_y, slice_h = base - SIZE * 0.42, SIZE * 0.2
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="{html.escape(PROMPT + NAME)}">
 <title>{html.escape(NAME)}</title>
 <!-- Font: Share Tech Mono. Copyright (c) 2012, Carrois Type Design, Ralph du Carrois,
      with Reserved Font Name 'Share'. Licensed under the SIL Open Font License 1.1
      (https://openfontlicense.org); full text in .github/fonts/OFL.txt. -->
 <defs>
   <style>@font-face {{ font-family: 'Share Tech Mono'; src: url(data:font/ttf;base64,{font_b64}) format('truetype'); }}</style>
-  <filter id="glow" x="-10%" y="-50%" width="120%" height="200%">
-    <feGaussianBlur stdDeviation="4" result="b"/>
+  <filter id="glow" x="-5%" y="-50%" width="110%" height="200%">
+    <feGaussianBlur stdDeviation="2.2" result="b"/>
     <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
   </filter>
-  <clipPath id="type"><rect x="{x0 - 4:.1f}" y="0" height="{H}" width="0">
+  <clipPath id="type"><rect x="{x0 - 4:.1f}" y="0" height="{H}" width="{p_w + 4:.1f}">
     <animate attributeName="width" values="{widths}" keyTimes="{keys}" calcMode="discrete" begin="{START}s" dur="{end - START:.2f}s" fill="freeze"/>
   </rect></clipPath>
+  <clipPath id="slice"><rect x="{name_x - 10:.1f}" y="{slice_y:.1f}" width="{name_w + 40:.1f}" height="{slice_h:.1f}"/></clipPath>
 </defs>
-<text x="{x0:.1f}" y="{base:.1f}" clip-path="url(#type)" filter="url(#glow)" font-family="{FONT}" font-size="{SIZE}"
-      fill="{GREEN}" textLength="{tw:.1f}" lengthAdjust="spacingAndGlyphs" xml:space="preserve">{html.escape(NAME)}</text>
-<rect y="{base - SIZE * 0.78:.1f}" width="{CHAR_W * 0.55:.1f}" height="{SIZE * 0.92:.1f}" fill="{GREEN}" filter="url(#glow)" x="{x0 + 4:.1f}">
+<rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="10" fill="#0d1117" stroke="#1f3d24"/>
+<g clip-path="url(#type)">
+  <!-- RGB ghosts, only visible during glitch bursts -->
+  <g opacity="0" style="mix-blend-mode:screen">{line(x0, base, "#ff2a6d", prompt_visible=False)}{loop("opacity", ".8", "0")}{loop("", "-3 0", "0 0", transform=True)}</g>
+  <g opacity="0" style="mix-blend-mode:screen">{line(x0, base, "#05d9e8", prompt_visible=False)}{loop("opacity", ".8", "0")}{loop("", "3 0", "0 0", transform=True)}</g>
+  <!-- main line -->
+  {line(x0, base, TEXT, extra=' filter="url(#glow)"')}
+  <!-- displaced slice of the name -->
+  <g clip-path="url(#slice)" opacity="0">
+    <rect x="{name_x - 10:.1f}" y="{slice_y:.1f}" width="{name_w + 40:.1f}" height="{slice_h:.1f}" fill="#0d1117"/>
+    {line(x0, base, GREEN, prompt_visible=False)}
+    {loop("opacity", "1", "0")}{loop("", "9 0", "0 0", transform=True)}
+  </g>
+</g>
+<rect y="{base - SIZE * 0.74:.1f}" width="{CHAR_W * 0.62:.1f}" height="{SIZE * 0.86:.1f}" fill="{GREEN}" x="{x0 + p_w + 2:.1f}">
   <animate attributeName="x" values="{cursor_x}" keyTimes="{keys}" calcMode="discrete" begin="{START}s" dur="{end - START:.2f}s" fill="freeze"/>
   <animate attributeName="opacity" values="1;0" keyTimes="0;.5" calcMode="discrete" dur="1s" repeatCount="indefinite"/>
 </rect>
