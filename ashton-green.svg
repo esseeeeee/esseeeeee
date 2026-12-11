@@ -20,11 +20,11 @@
   <g opacity="0" style="mix-blend-mode:screen"><text x="26.0" y="115.0" font-family="'Share Tech Mono',Consolas,monospace" font-size="102.9" textLength="778.0" lengthAdjust="spacingAndGlyphs" xml:space="preserve"><tspan fill="#ff2a6d">ASHTON N. RUIZ</tspan></text><animate attributeName="opacity" values="0;.8;0;.8;0;.8;0" keyTimes="0;0.700;0.725;0.745;0.760;0.920;0.940" calcMode="discrete" dur="4.0s" repeatCount="indefinite"/><animateTransform attributeName="transform" type="translate" values="0 0;-3 0;0 0;-3 0;0 0;-3 0;0 0" keyTimes="0;0.700;0.725;0.745;0.760;0.920;0.940" calcMode="discrete" dur="4.0s" repeatCount="indefinite"/></g>
   <g opacity="0" style="mix-blend-mode:screen"><text x="26.0" y="115.0" font-family="'Share Tech Mono',Consolas,monospace" font-size="102.9" textLength="778.0" lengthAdjust="spacingAndGlyphs" xml:space="preserve"><tspan fill="#05d9e8">ASHTON N. RUIZ</tspan></text><animate attributeName="opacity" values="0;.8;0;.8;0;.8;0" keyTimes="0;0.700;0.725;0.745;0.760;0.920;0.940" calcMode="discrete" dur="4.0s" repeatCount="indefinite"/><animateTransform attributeName="transform" type="translate" values="0 0;3 0;0 0;3 0;0 0;3 0;0 0" keyTimes="0;0.700;0.725;0.745;0.760;0.920;0.940" calcMode="discrete" dur="4.0s" repeatCount="indefinite"/></g>
   <!-- main line -->
-  <text x="26.0" y="115.0" font-family="'Share Tech Mono',Consolas,monospace" font-size="102.9" textLength="778.0" lengthAdjust="spacingAndGlyphs" xml:space="preserve" filter="url(#glow)"><tspan fill="#e6edf3">ASHTON N. RUIZ</tspan></text>
+  <text x="26.0" y="115.0" font-family="'Share Tech Mono',Consolas,monospace" font-size="102.9" textLength="778.0" lengthAdjust="spacingAndGlyphs" xml:space="preserve" filter="url(#glow)"><tspan fill="#00ff41">ASHTON N. RUIZ</tspan></text>
   <!-- displaced slice of the name -->
   <g clip-path="url(#slice)" opacity="0">
     <rect x="16.0" y="71.8" width="818.0" height="20.6" fill="#0d1117"/>
-    <text x="26.0" y="115.0" font-family="'Share Tech Mono',Consolas,monospace" font-size="102.9" textLength="778.0" lengthAdjust="spacingAndGlyphs" xml:space="preserve"><tspan fill="#00ff41">ASHTON N. RUIZ</tspan></text>
+    <text x="26.0" y="115.0" font-family="'Share Tech Mono',Consolas,monospace" font-size="102.9" textLength="778.0" lengthAdjust="spacingAndGlyphs" xml:space="preserve"><tspan fill="#d6ffe0">ASHTON N. RUIZ</tspan></text>
     <animate attributeName="opacity" values="0;1;0;1;0;1;0" keyTimes="0;0.700;0.725;0.745;0.760;0.920;0.940" calcMode="discrete" dur="4.0s" repeatCount="indefinite"/><animateTransform attributeName="transform" type="translate" values="0 0;9 0;0 0;9 0;0 0;9 0;0 0" keyTimes="0;0.700;0.725;0.745;0.760;0.920;0.940" calcMode="discrete" dur="4.0s" repeatCount="indefinite"/>
   </g>
 </g>

@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Generate ashton-ruiz.svg: the name typed out with a cursor and a small glitch.
+"""Generate ashton-green.svg: the name typed out with a cursor and a small glitch.
 
     ASHTON N. RUIZ█
 
 Colours match the stats panel (assets/terminal-stats.svg). Every few seconds
 the name glitches briefly: RGB split, a jitter and a shifted slice.
 
-Run: python .github/scripts/banner.py ashton-ruiz.svg
+Run: python .github/scripts/banner.py ashton-green.svg
 """
 import base64
 import html
@@ -15,7 +15,7 @@ import sys
 
 USER = "esseeeeee"
 NAME = "ASHTON N. RUIZ"
-OUT = sys.argv[1] if len(sys.argv) > 1 else "ashton-ruiz.svg"
+OUT = sys.argv[1] if len(sys.argv) > 1 else "ashton-green.svg"
 
 W, H = 860, 160
 PAD = 26
@@ -98,11 +98,11 @@ def build():
   <g opacity="0" style="mix-blend-mode:screen">{line(x0, base, "#ff2a6d", prompt_visible=False)}{loop("opacity", ".8", "0")}{loop("", "-3 0", "0 0", transform=True)}</g>
   <g opacity="0" style="mix-blend-mode:screen">{line(x0, base, "#05d9e8", prompt_visible=False)}{loop("opacity", ".8", "0")}{loop("", "3 0", "0 0", transform=True)}</g>
   <!-- main line -->
-  {line(x0, base, TEXT, extra=' filter="url(#glow)"')}
+  {line(x0, base, GREEN, extra=' filter="url(#glow)"')}
   <!-- displaced slice of the name -->
   <g clip-path="url(#slice)" opacity="0">
     <rect x="{name_x - 10:.1f}" y="{slice_y:.1f}" width="{name_w + 40:.1f}" height="{slice_h:.1f}" fill="#0d1117"/>
-    {line(x0, base, GREEN, prompt_visible=False)}
+    {line(x0, base, "#d6ffe0", prompt_visible=False)}
     {loop("opacity", "1", "0")}{loop("", "9 0", "0 0", transform=True)}
   </g>
 </g>
