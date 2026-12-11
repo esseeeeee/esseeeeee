@@ -60,16 +60,7 @@
 ### `> top --user esseeeeee`
 
 <p align="center">
-  <img height="170" src="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=esseeeeee&theme=github_dark" alt="GitHub stats" />
-  <img height="170" src="https://github-profile-summary-cards.vercel.app/api/cards/most-commit-language?username=esseeeeee&theme=github_dark" alt="Top languages" />
-</p>
-
-<p align="center">
-  <img src="https://streak-stats.demolab.com?user=esseeeeee&hide_border=true&background=0d1117&ring=00ff41&fire=00ff41&currStreakLabel=00ff41&sideLabels=c9d1d9&currStreakNum=ffffff&sideNums=ffffff&dates=6e7681&stroke=1f3d24" />
-</p>
-
-<p align="center">
-  <img width="100%" src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=esseeeeee&theme=github_dark" alt="Contribution activity" />
+  <img width="100%" src="./assets/terminal-stats.svg" alt="Terminal-style GitHub stats: repos, stars, contributions, streak, top languages and a 52-week activity grid" />
 </p>
 
 ---
