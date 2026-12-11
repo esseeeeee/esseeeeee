@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Generate ashton-green.svg: the name typed out with a cursor and a small glitch.
+"""Generate ashton-banner.svg: the name typed out with a cursor and a small glitch.
 
     ASHTON N. RUIZ█
 
 Colours match the stats panel (assets/terminal-stats.svg). Every few seconds
 the name glitches briefly: RGB split, a jitter and a shifted slice.
 
-Run: python .github/scripts/banner.py ashton-green.svg
+Run: python .github/scripts/banner.py ashton-banner.svg
 """
 import base64
 import html
@@ -15,9 +15,10 @@ import sys
 
 USER = "esseeeeee"
 NAME = "ASHTON N. RUIZ"
-OUT = sys.argv[1] if len(sys.argv) > 1 else "ashton-green.svg"
+SUBTITLE = "Information Technology Student"
+OUT = sys.argv[1] if len(sys.argv) > 1 else "ashton-banner.svg"
 
-W, H = 860, 160
+W, H = 860, 215
 PAD = 26
 GREEN, MUTED, BLUE, TEXT = "#00ff41", "#6e7681", "#3fb7ff", "#e6edf3"
 # Share Tech Mono (SIL OFL 1.1), embedded unmodified so it renders inside <img>
@@ -62,7 +63,9 @@ def line(x, y, name_fill, prompt_visible=True, extra=""):
 
 def build():
     x0 = PAD
-    base = H / 2 + SIZE * 0.34
+    base = 34 + SIZE * 0.74
+    sub_y = base + 62
+    sub_size = 32
     p_w = len(PROMPT) * CHAR_W
     n = len(NAME)
     end = START + n * PER_CHAR
@@ -76,7 +79,7 @@ def build():
     font_b64 = base64.b64encode(open(FONT_FILE, "rb").read()).decode()
     slice_y, slice_h = base - SIZE * 0.42, SIZE * 0.2
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="{html.escape(PROMPT + NAME)}">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="{html.escape(NAME + ", " + SUBTITLE)}">
 <title>{html.escape(NAME)}</title>
 <!-- Font: Share Tech Mono. Copyright (c) 2012, Carrois Type Design, Ralph du Carrois,
      with Reserved Font Name 'Share'. Licensed under the SIL Open Font License 1.1
@@ -110,6 +113,9 @@ def build():
   <animate attributeName="x" values="{cursor_x}" keyTimes="{keys}" calcMode="discrete" begin="{START}s" dur="{end - START:.2f}s" fill="freeze"/>
   <animate attributeName="opacity" values="1;0" keyTimes="0;.5" calcMode="discrete" dur="1s" repeatCount="indefinite"/>
 </rect>
+<text x="{x0 + 4:.1f}" y="{sub_y:.1f}" font-family="{FONT}" font-size="{sub_size}" letter-spacing="2" fill="#c9d1d9" opacity="0">{html.escape(SUBTITLE)}
+  <animate attributeName="opacity" from="0" to="1" begin="{end + 0.2:.2f}s" dur="0.4s" fill="freeze"/>
+</text>
 </svg>
 """
 
