@@ -96,8 +96,8 @@ if __name__ == "__main__":
         with open(os.path.join(OUT, name), "w", encoding="utf-8", newline="\n") as f:
             f.write(fn())
         print("wrote", os.path.join(OUT, name))
-    for name, cmd in (("h-languages.svg", "ls ~/languages-and-tools --learned-in=university"),
-                      ("h-projects.svg", "./projects --featured")):
+    for name, cmd in (("h-lang.svg", "ls ~/languages-and-tools --learned-in=university"),
+                      ("h-proj.svg", "./projects --featured")):
         with open(os.path.join(OUT, name), "w", encoding="utf-8", newline="\n") as f:
             f.write(heading(cmd))
         print("wrote", os.path.join(OUT, name))

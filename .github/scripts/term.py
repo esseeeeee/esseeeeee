@@ -107,14 +107,32 @@ def render(steps, label, title):
 """
 
 
-def heading(cmd):
-    """A README-style heading ('> command' on a dark pill) with green text."""
+def heading(cmd, start=0.3, per_char=0.06, hold=5.0):
+    """A README-style heading ('> command' on a dark pill) in green that types
+    itself out with a cursor, holds, then retypes (loops)."""
     text = "> " + cmd
     cw, size, h = 11.0, 20, 40
-    w = len(text) * cw + 24
+    n = len(text)
+    w = n * cw + 36
+    x0 = 12
+    end = start + n * per_char
+    cycle = end + hold
+    # discrete steps: nothing until start, then one more char each per_char
+    times = [0.0] + [start + i * per_char for i in range(n + 1)]
+    widths = [0.0] + [i * cw for i in range(n + 1)]
+    keys = ";".join(f"{t / cycle:.4f}" for t in times)
+    vals = ";".join(f"{v:.1f}" for v in widths)
+    cur = ";".join(f"{x0 + v + 1:.1f}" for v in widths)
+    anim = f'calcMode="discrete" keyTimes="{keys}" dur="{cycle:.2f}s" repeatCount="indefinite"'
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w:.0f}" height="{h}" viewBox="0 0 {w:.0f} {h}" '
             f'role="img" aria-label="{html.escape(text)}"><title>{html.escape(text)}</title>'
+            f'<defs><clipPath id="type"><rect x="{x0 - 2}" y="0" height="{h}" width="0">'
+            f'<animate attributeName="width" values="{vals}" {anim}/></rect></clipPath></defs>'
             f'<rect x="0" y="2" width="{w:.0f}" height="{h - 4}" rx="7" fill="#1b211b" stroke="#1f3d24"/>'
-            f'<text x="12" y="{h / 2 + 7}" fill="#00ff41" font-size="{size}" font-weight="700" font-family="{FONT}" '
-            f'textLength="{len(text) * cw:.0f}" lengthAdjust="spacingAndGlyphs" xml:space="preserve">'
-            f'{_nb(text)}</text></svg>\n')
+            f'<text x="{x0}" y="{h / 2 + 7}" clip-path="url(#type)" fill="#00ff41" font-size="{size}" font-weight="700" '
+            f'font-family="{FONT}" textLength="{n * cw:.0f}" lengthAdjust="spacingAndGlyphs" xml:space="preserve">'
+            f'{_nb(text)}</text>'
+            f'<rect y="{h / 2 - 9}" width="10" height="20" fill="#00ff41" x="{x0 + 1}">'
+            f'<animate attributeName="x" values="{cur}" {anim}/>'
+            f'<animate attributeName="opacity" values="1;0" keyTimes="0;.5" calcMode="discrete" dur="1s" repeatCount="indefinite"/>'
+            f'</rect></svg>\n')
