@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="./whoami.svg" width="100%" alt="root@esseeeeee:~$ ASHTON N. RUIZ" />
+<img src="./ashton-ruiz.svg" width="100%" alt="ASHTON N. RUIZ" />
 
 <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=20&pause=900&color=00FF41&center=true&vCenter=true&width=640&lines=%3E+initializing+ashton.exe...;%3E+access+granted+%E2%9C%94;%3E+BSIT+student+%40+CIT-U;%3E+I+fix+things.+I+build+things.;%3E+open+to+internships+%26+OJT" alt="typing" />
 

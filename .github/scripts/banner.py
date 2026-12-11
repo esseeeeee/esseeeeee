@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Generate whoami.svg: a terminal prompt that types the name, with a small glitch.
+"""Generate ashton-ruiz.svg: the name typed out with a cursor and a small glitch.
 
-    root@esseeeeee:~$ ASHTON N. RUIZ█
+    ASHTON N. RUIZ█
 
 Colours match the stats panel (assets/terminal-stats.svg). Every few seconds
 the name glitches briefly: RGB split, a jitter and a shifted slice.
 
-Run: python .github/scripts/banner.py whoami.svg
+Run: python .github/scripts/banner.py ashton-ruiz.svg
 """
 import base64
 import html
@@ -15,16 +15,16 @@ import sys
 
 USER = "esseeeeee"
 NAME = "ASHTON N. RUIZ"
-OUT = sys.argv[1] if len(sys.argv) > 1 else "whoami.svg"
+OUT = sys.argv[1] if len(sys.argv) > 1 else "ashton-ruiz.svg"
 
-W, H = 860, 110
+W, H = 860, 160
 PAD = 26
 GREEN, MUTED, BLUE, TEXT = "#00ff41", "#6e7681", "#3fb7ff", "#e6edf3"
 # Share Tech Mono (SIL OFL 1.1), embedded unmodified so it renders inside <img>
 FONT_FILE = os.path.join(os.path.dirname(__file__), "..", "fonts", "ShareTechMono-Regular.ttf")
 FONT = "'Share Tech Mono',Consolas,monospace"
 
-PROMPT = f"root@{USER}:~$ "
+PROMPT = ""
 LINE = PROMPT + NAME
 CHAR_W = (W - 2 * PAD - 30) / len(LINE)   # leave room for the cursor
 SIZE = CHAR_W / 0.54
@@ -56,10 +56,6 @@ def line(x, y, name_fill, prompt_visible=True, extra=""):
     return (
         f'<text x="{x:.1f}" y="{y:.1f}" font-family="{FONT}" font-size="{SIZE:.1f}" '
         f'textLength="{len(LINE) * CHAR_W:.1f}" lengthAdjust="spacingAndGlyphs" xml:space="preserve"{extra}>'
-        f'<tspan fill="{GREEN}" fill-opacity="{pv}">root@{USER}</tspan>'
-        f'<tspan fill="{MUTED}" fill-opacity="{pv}">:</tspan>'
-        f'<tspan fill="{BLUE}" fill-opacity="{pv}">~</tspan>'
-        f'<tspan fill="{MUTED}" fill-opacity="{pv}">$ </tspan>'
         f'<tspan fill="{name_fill}">{html.escape(NAME)}</tspan></text>'
     )
 
