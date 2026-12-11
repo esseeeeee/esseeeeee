@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Generate header.svg: the name, typed out in green with a blinking cursor.
+"""Generate name.svg: the name, typed out in green with a blinking cursor.
 
-Run: python .github/scripts/banner.py header.svg
+Run: python .github/scripts/banner.py name.svg
 """
 import html
 import sys
 
 NAME = "Ashton N. Ruiz"
-OUT = sys.argv[1] if len(sys.argv) > 1 else "header.svg"
+OUT = sys.argv[1] if len(sys.argv) > 1 else "name.svg"
 
 W, H = 860, 130
 GREEN = "#00ff41"
