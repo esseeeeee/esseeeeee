@@ -1,51 +1,108 @@
 #!/usr/bin/env python3
-"""Generate ashton-title.svg: the name typed out with a cursor and a small glitch.
+"""Generate ashton-seg.svg: name + subtitle in a hand-built segmented font.
 
-    ASHTON N. RUIZ█
+Letters are drawn from rounded bars on a small grid, with gaps at the
+corners (a segment-display look). No font file is needed, so it renders the
+same everywhere. The name types in with a cursor; both lines glitch.
 
-Colours match the stats panel (assets/terminal-stats.svg). Every few seconds
-the name glitches briefly: RGB split, a jitter and a shifted slice.
-
-Run: python .github/scripts/banner.py ashton-title.svg
+Run: python .github/scripts/banner.py ashton-seg.svg
 """
-import base64
 import html
-import os
 import sys
 
-USER = "esseeeeee"
 NAME = "ASHTON N. RUIZ"
 SUBTITLE = "Information Technology Student"
-OUT = sys.argv[1] if len(sys.argv) > 1 else "ashton-title.svg"
+OUT = sys.argv[1] if len(sys.argv) > 1 else "ashton-seg.svg"
 
-W, H = 860, 190
-PAD = 26
-GREEN, MUTED, BLUE, TEXT = "#00ff41", "#6e7681", "#3fb7ff", "#e6edf3"
-# Share Tech Mono (SIL OFL 1.1), embedded unmodified so it renders inside <img>
-FONT_FILE = os.path.join(os.path.dirname(__file__), "..", "fonts", "ShareTechMono-Regular.ttf")
-FONT = "'Share Tech Mono',Consolas,monospace"
+W, H = 860, 158
+GREEN, SUB_FILL, BG, BORDER = "#00ff41", "#c9d1d9", "#0d1117", "#1f3d24"
 
-PROMPT = ""
-LINE = PROMPT + NAME
-CHAR_W = (W - 2 * PAD - 30) / len(LINE) * 0.85   # a bit under full width
-SIZE = CHAR_W / 0.54
-START, PER_CHAR = 0.5, 0.085              # typing timing (seconds)
+# Glyphs on a node grid: caps span rows 0-6, x-height rows 2-6, descenders to 8.
+# ("h", x, y, len) = horizontal bar, ("v", x, y, len) = vertical bar, ("d", x, y) = dot.
+GLYPHS = {
+    "A": (4, [("h", 0, 0, 4), ("v", 0, 0, 6), ("v", 4, 0, 6), ("h", 0, 3, 4)]),
+    "S": (4, [("h", 0, 0, 4), ("v", 0, 0, 3), ("h", 0, 3, 4), ("v", 4, 3, 3), ("h", 0, 6, 4)]),
+    "H": (4, [("v", 0, 0, 6), ("v", 4, 0, 6), ("h", 0, 3, 4)]),
+    "T": (4, [("h", 0, 0, 4), ("v", 2, 0, 6)]),
+    "O": (4, [("h", 0, 0, 4), ("h", 0, 6, 4), ("v", 0, 0, 6), ("v", 4, 0, 6)]),
+    "N": (4, [("v", 0, 0, 6), ("v", 4, 0, 6), ("d", 1.25, 1.6), ("d", 2, 3), ("d", 2.75, 4.4)]),
+    "R": (4, [("v", 0, 0, 6), ("h", 0, 0, 4), ("v", 4, 0, 3), ("h", 0, 3, 4), ("d", 2.6, 4.4), ("d", 3.5, 5.7)]),
+    "U": (4, [("v", 0, 0, 6), ("v", 4, 0, 6), ("h", 0, 6, 4)]),
+    "I": (4, [("h", 0, 0, 4), ("v", 2, 0, 6), ("h", 0, 6, 4)]),
+    "Z": (4, [("h", 0, 0, 4), ("d", 3, 1.6), ("d", 2, 3), ("d", 1, 4.4), ("h", 0, 6, 4)]),
+    ".": (0, [("d", 0, 6)]),
+    "n": (4, [("h", 0, 2, 4), ("v", 0, 2, 4), ("v", 4, 2, 4)]),
+    "f": (3, [("h", 1, 0, 2), ("v", 1, 0, 6), ("h", 0, 2, 3)]),
+    "o": (4, [("h", 0, 2, 4), ("h", 0, 6, 4), ("v", 0, 2, 4), ("v", 4, 2, 4)]),
+    "r": (3, [("v", 0, 2, 4), ("h", 0, 2, 3)]),
+    "m": (6, [("h", 0, 2, 6), ("v", 0, 2, 4), ("v", 3, 2, 4), ("v", 6, 2, 4)]),
+    "a": (4, [("h", 0, 2, 4), ("v", 4, 2, 4), ("h", 0, 4, 4), ("v", 0, 4, 2), ("h", 0, 6, 4)]),
+    "t": (3, [("v", 1, 0, 6), ("h", 0, 2, 3), ("h", 1, 6, 2)]),
+    "i": (0, [("d", 0, 0), ("v", 0, 2, 4)]),
+    "e": (4, [("h", 0, 2, 4), ("v", 0, 2, 4), ("v", 4, 2, 2), ("h", 0, 4, 4), ("h", 0, 6, 4)]),
+    "c": (4, [("h", 0, 2, 4), ("v", 0, 2, 4), ("h", 0, 6, 4)]),
+    "h": (4, [("v", 0, 0, 6), ("h", 0, 2, 4), ("v", 4, 2, 4)]),
+    "l": (2, [("v", 0, 0, 6), ("h", 0, 6, 2)]),
+    "g": (4, [("h", 0, 2, 4), ("v", 0, 2, 4), ("v", 4, 2, 6), ("h", 0, 6, 4), ("h", 0, 8, 4)]),
+    "y": (4, [("v", 0, 2, 4), ("v", 4, 2, 6), ("h", 0, 6, 4), ("h", 0, 8, 4)]),
+    "u": (4, [("v", 0, 2, 4), ("v", 4, 2, 4), ("h", 0, 6, 4)]),
+    "d": (4, [("v", 4, 0, 6), ("h", 0, 2, 4), ("v", 0, 2, 4), ("h", 0, 6, 4)]),
+}
+SPACE, TRACK = 3, 2  # units for a space / between letters
+
+START, PER_CHAR = 0.5, 0.085
 GLITCH_CYCLE = 4.0
-BURSTS = [(0.70, 0.725), (0.745, 0.76), (0.92, 0.94)]  # fractions of the cycle
+BURSTS = [(0.70, 0.725), (0.745, 0.76), (0.92, 0.94)]
+SUB_BURSTS = [(0.30, 0.32), (0.335, 0.345), (0.56, 0.58)]
 
 
-SUB_BURSTS = [(0.30, 0.32), (0.335, 0.345), (0.56, 0.58)]  # subtitle glitches at other moments
+def layout(text):
+    """Return [(char, x_units)] and total width in units."""
+    x, out = 0.0, []
+    for ch in text:
+        if ch == " ":
+            x += SPACE
+            continue
+        w, _ = GLYPHS[ch]
+        out.append((ch, x))
+        x += w + TRACK
+    return out, x - TRACK
 
 
-def burst(on, off, bursts=None):
+def bars(text, u, ox, oy):
+    """SVG rects (no fill) for a line of text; returns (svg, per-char right edges)."""
+    t = u * 0.92      # bar thickness
+    trim = t / 2 + u * 0.1   # shorten bars so corners stay open
+    parts, edges = [], []
+    placed, _ = layout(text)
+    for ch, xu in placed:
+        w, segs = GLYPHS[ch]
+        for s in segs:
+            if s[0] == "d":
+                cx, cy = ox + (xu + s[1]) * u, oy + s[2] * u
+                parts.append(f'<rect x="{cx - t / 2:.1f}" y="{cy - t / 2:.1f}" width="{t:.1f}" height="{t:.1f}" rx="{t * .25:.1f}"/>')
+                continue
+            kind, x, y, n = s
+            x0, y0 = ox + (xu + x) * u, oy + y * u
+            if kind == "h":
+                parts.append(f'<rect x="{x0 + trim:.1f}" y="{y0 - t / 2:.1f}" width="{n * u - 2 * trim:.1f}" '
+                             f'height="{t:.1f}" rx="{t * .25:.1f}"/>')
+            else:
+                parts.append(f'<rect x="{x0 - t / 2:.1f}" y="{y0 + trim:.1f}" width="{t:.1f}" '
+                             f'height="{n * u - 2 * trim:.1f}" rx="{t * .25:.1f}"/>')
+        edges.append(ox + (xu + w) * u + t / 2)
+    return "".join(parts), edges
+
+
+def burst(on, off, bursts):
     vals, keys = [off], ["0"]
-    for a, b in bursts or BURSTS:
+    for a, b in bursts:
         vals += [on, off]
         keys += [f"{a:.3f}", f"{b:.3f}"]
     return ";".join(vals), ";".join(keys)
 
 
-def loop(attr, on, off, transform=False, bursts=None):
+def loop(attr, on, off, bursts, transform=False):
     v, k = burst(on, off, bursts)
     if transform:
         return (f'<animateTransform attributeName="transform" type="translate" values="{v}" keyTimes="{k}" '
@@ -54,83 +111,67 @@ def loop(attr, on, off, transform=False, bursts=None):
             f'dur="{GLITCH_CYCLE}s" repeatCount="indefinite"/>')
 
 
-def line(x, y, name_fill, prompt_visible=True, extra=""):
-    """The full prompt line; glitch copies hide the prompt but keep its spacing."""
-    pv = "1" if prompt_visible else "0"
-    return (
-        f'<text x="{x:.1f}" y="{y:.1f}" font-family="{FONT}" font-size="{SIZE:.1f}" '
-        f'textLength="{len(LINE) * CHAR_W:.1f}" lengthAdjust="spacingAndGlyphs" xml:space="preserve"{extra}>'
-        f'<tspan fill="{name_fill}">{html.escape(NAME)}</tspan></text>'
-    )
+def glitchy(ref, fill, bursts, shift, slice_y, slice_h, rgb=3):
+    """A line drawn with RGB ghosts and a displaced slice during bursts."""
+    return f"""
+  <g opacity="0" style="mix-blend-mode:screen"><use href="#{ref}" fill="#ff2a6d"/>{loop("opacity", ".8", "0", bursts)}{loop("", f"-{rgb} 0", "0 0", bursts, True)}</g>
+  <g opacity="0" style="mix-blend-mode:screen"><use href="#{ref}" fill="#05d9e8"/>{loop("opacity", ".8", "0", bursts)}{loop("", f"{rgb} 0", "0 0", bursts, True)}</g>
+  <use href="#{ref}" fill="{fill}" filter="url(#glow)"/>
+  <g clip-path="url(#{ref}-slice)" opacity="0">
+    <rect x="0" y="{slice_y:.1f}" width="{W}" height="{slice_h:.1f}" fill="{BG}"/>
+    <use href="#{ref}" fill="#d6ffe0"/>{loop("opacity", "1", "0", bursts)}{loop("", f"{shift} 0", "0 0", bursts, True)}
+  </g>"""
 
 
 def build():
-    x0 = (W - len(NAME) * CHAR_W - CHAR_W * 0.62 - 2) / 2
-    base = 34 + SIZE * 0.74
-    sub_y = base + 62
-    sub_size = 32
-    p_w = len(PROMPT) * CHAR_W
-    n = len(NAME)
+    # name: ~70% of the width
+    _, name_units = layout(NAME)
+    u = 600 / name_units
+    cursor_w = u * 2.4
+    name_x = (W - (name_units * u + u * 1.2 + cursor_w)) / 2
+    name_top = 30
+    name_svg, edges = bars(NAME, u, name_x, name_top)
+    name_h = 6 * u
+
+    # subtitle: small
+    _, sub_units = layout(SUBTITLE)
+    su = 2.0
+    sub_x = (W - sub_units * su) / 2
+    sub_top = name_top + name_h + 34
+    sub_svg, _ = bars(SUBTITLE, su, sub_x, sub_top)
+
+    n = len(edges)
     end = START + n * PER_CHAR
-
-    widths = ";".join(f"{p_w + i * CHAR_W:.1f}" for i in range(n + 1))
+    clip_w = [0.0] + [e - name_x + 4 for e in edges]
     keys = ";".join(f"{i / n:.3f}" for i in range(n + 1))
-    cursor_x = ";".join(f"{x0 + p_w + i * CHAR_W + 2:.1f}" for i in range(n + 1))
-    name_x = x0 + p_w
-    name_w = n * CHAR_W
+    widths = ";".join(f"{w:.1f}" for w in clip_w)
+    cursor_x = ";".join(f"{name_x + w + u * 0.6:.1f}" for w in clip_w)
 
-    def sub(fill):
-        return (f'<text x="{W / 2:.1f}" y="{sub_y:.1f}" text-anchor="middle" font-family="{FONT}" '
-                f'font-size="{sub_size}" letter-spacing="2" fill="{fill}">{html.escape(SUBTITLE)}</text>')
-
-    font_b64 = base64.b64encode(open(FONT_FILE, "rb").read()).decode()
-    slice_y, slice_h = base - SIZE * 0.42, SIZE * 0.2
-
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="{html.escape(NAME + ", " + SUBTITLE)}">
-<title>{html.escape(NAME)}</title>
-<!-- Font: Share Tech Mono. Copyright (c) 2012, Carrois Type Design, Ralph du Carrois,
-     with Reserved Font Name 'Share'. Licensed under the SIL Open Font License 1.1
-     (https://openfontlicense.org); full text in .github/fonts/OFL.txt. -->
+    label = f"{NAME}, {SUBTITLE}"
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="{html.escape(label)}">
+<title>{html.escape(label)}</title>
 <defs>
-  <style>@font-face {{ font-family: 'Share Tech Mono'; src: url(data:font/ttf;base64,{font_b64}) format('truetype'); }}</style>
   <filter id="glow" x="-5%" y="-50%" width="110%" height="200%">
     <feGaussianBlur stdDeviation="2.2" result="b"/>
     <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
   </filter>
-  <clipPath id="type"><rect x="{x0 - 4:.1f}" y="0" height="{H}" width="{p_w + 4:.1f}">
+  <g id="name">{name_svg}</g>
+  <g id="sub">{sub_svg}</g>
+  <clipPath id="type"><rect x="{name_x - 4:.1f}" y="0" height="{H}" width="0">
     <animate attributeName="width" values="{widths}" keyTimes="{keys}" calcMode="discrete" begin="{START}s" dur="{end - START:.2f}s" fill="freeze"/>
   </rect></clipPath>
-  <clipPath id="subslice"><rect x="0" y="{sub_y - sub_size * 0.45:.1f}" width="{W}" height="{sub_size * 0.25:.1f}"/></clipPath>
-  <clipPath id="slice"><rect x="{name_x - 10:.1f}" y="{slice_y:.1f}" width="{name_w + 40:.1f}" height="{slice_h:.1f}"/></clipPath>
+  <clipPath id="name-slice"><rect x="0" y="{name_top + name_h * 0.3:.1f}" width="{W}" height="{name_h * 0.22:.1f}"/></clipPath>
+  <clipPath id="sub-slice"><rect x="0" y="{sub_top + 6 * su * 0.35:.1f}" width="{W}" height="{6 * su * 0.3:.1f}"/></clipPath>
 </defs>
-<rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="10" fill="#0d1117" stroke="#1f3d24"/>
-<g clip-path="url(#type)">
-  <!-- RGB ghosts, only visible during glitch bursts -->
-  <g opacity="0" style="mix-blend-mode:screen">{line(x0, base, "#ff2a6d", prompt_visible=False)}{loop("opacity", ".8", "0")}{loop("", "-3 0", "0 0", transform=True)}</g>
-  <g opacity="0" style="mix-blend-mode:screen">{line(x0, base, "#05d9e8", prompt_visible=False)}{loop("opacity", ".8", "0")}{loop("", "3 0", "0 0", transform=True)}</g>
-  <!-- main line -->
-  {line(x0, base, GREEN, extra=' filter="url(#glow)"')}
-  <!-- displaced slice of the name -->
-  <g clip-path="url(#slice)" opacity="0">
-    <rect x="{name_x - 10:.1f}" y="{slice_y:.1f}" width="{name_w + 40:.1f}" height="{slice_h:.1f}" fill="#0d1117"/>
-    {line(x0, base, "#d6ffe0", prompt_visible=False)}
-    {loop("opacity", "1", "0")}{loop("", "9 0", "0 0", transform=True)}
-  </g>
+<rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="10" fill="{BG}" stroke="{BORDER}"/>
+<g clip-path="url(#type)">{glitchy("name", GREEN, BURSTS, 9, name_top + name_h * 0.3, name_h * 0.22)}
 </g>
-<rect y="{base - SIZE * 0.74:.1f}" width="{CHAR_W * 0.62:.1f}" height="{SIZE * 0.86:.1f}" fill="{GREEN}" x="{x0 + p_w + 2:.1f}">
+<rect y="{name_top - u * 0.3:.1f}" width="{cursor_w:.1f}" height="{name_h + u * 0.6:.1f}" rx="2" fill="{GREEN}" x="{name_x + u * 0.6:.1f}">
   <animate attributeName="x" values="{cursor_x}" keyTimes="{keys}" calcMode="discrete" begin="{START}s" dur="{end - START:.2f}s" fill="freeze"/>
   <animate attributeName="opacity" values="1;0" keyTimes="0;.5" calcMode="discrete" dur="1s" repeatCount="indefinite"/>
 </rect>
 <g opacity="0">
-  <animate attributeName="opacity" from="0" to="1" begin="{end + 0.2:.2f}s" dur="0.4s" fill="freeze"/>
-  <g opacity="0" style="mix-blend-mode:screen">{sub("#ff2a6d")}{loop("opacity", ".8", "0", bursts=SUB_BURSTS)}{loop("", "-2 0", "0 0", transform=True, bursts=SUB_BURSTS)}</g>
-  <g opacity="0" style="mix-blend-mode:screen">{sub("#05d9e8")}{loop("opacity", ".8", "0", bursts=SUB_BURSTS)}{loop("", "2 0", "0 0", transform=True, bursts=SUB_BURSTS)}</g>
-  {sub("#c9d1d9")}
-  <g clip-path="url(#subslice)" opacity="0">
-    <rect x="0" y="{sub_y - sub_size * 0.45:.1f}" width="{W}" height="{sub_size * 0.25:.1f}" fill="#0d1117"/>
-    {sub(GREEN)}
-    {loop("opacity", "1", "0", bursts=SUB_BURSTS)}{loop("", "-6 0", "0 0", transform=True, bursts=SUB_BURSTS)}
-  </g>
+  <animate attributeName="opacity" from="0" to="1" begin="{end + 0.2:.2f}s" dur="0.4s" fill="freeze"/>{glitchy("sub", SUB_FILL, SUB_BURSTS, -5, sub_top + 6 * su * 0.35, 6 * su * 0.3, rgb=2)}
 </g>
 </svg>
 """
