@@ -64,7 +64,7 @@ def whoami():
         line.append((comma, P))
         steps.append(("out", line))
     steps.append(("out", [("}", P)]))
-    return render(steps, "cat whoami.json: Ashton N. Ruiz, BSIT @ CIT-U, Cebu City, open to work")
+    return render(steps, "cat whoami.json: Ashton N. Ruiz, BSIT @ CIT-U, Cebu City, open to work", "cat whoami.json")
 
 
 def stack():
@@ -75,7 +75,7 @@ def stack():
             line += [("■ ", color), (f"{name}  ", C["out"])]
         steps.append(("out", line))
     names = ", ".join(n for _, items in STACK for n, _ in items)
-    return render(steps, f"Languages and tools: {names}")
+    return render(steps, f"Languages and tools: {names}", "ls ~/languages-and-tools --learned-in=university")
 
 
 def projects():
@@ -87,7 +87,7 @@ def projects():
         steps.append(("out", [(f"{pid:<5}", C["muted"]), (f"{repo:<17}", C["user"]),
                               (f"{about:<47}", C["out"]), (tech, "#bf5af2")]))
     steps.append(("out", [(f"[ OK ] {len(PROJECTS)} projects loaded — links below", C["green"])]))
-    return render(steps, "Featured projects: " + ", ".join(p[1] for p in PROJECTS))
+    return render(steps, "Featured projects: " + ", ".join(p[1] for p in PROJECTS), "./projects --featured")
 
 
 if __name__ == "__main__":

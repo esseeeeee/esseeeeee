@@ -13,7 +13,6 @@ W = 860
 FONT = "Consolas,Menlo,'DejaVu Sans Mono','Courier New',monospace"
 SIZE, LH, CHAR_W = 15, 24, 8.25
 X0, Y0 = 26, 78
-TITLE = "ashton@cebu: ~/portfolio — zsh"
 
 C = {
     "user": "#5ac8fa", "punct": "#8e8e93", "tilde": "#bf5af2", "cmd": "#00ff41",
@@ -34,7 +33,17 @@ def _prompt_spans(cmd):
             f'<tspan fill="{C["cmd"]}">{_nb(cmd)}</tspan>')
 
 
-def render(steps, label):
+def title_bar(cmd):
+    """Title bar label styled like a README heading: bold '> command' on a pill."""
+    text = "> " + cmd
+    w = len(text) * 7.8 + 20
+    x = W / 2 - w / 2
+    return (f'<rect x="{x:.1f}" y="10" width="{w:.1f}" height="22" rx="6" fill="#262c26"/>'
+            f'<text x="{W / 2}" y="26" fill="#e6edf3" font-size="14" font-weight="700" text-anchor="middle" '
+            f'font-family="{FONT}" xml:space="preserve">{html.escape(text)}</text>')
+
+
+def render(steps, label, title):
     anims = []  # (attr, frames[(t, value)], mode)
 
     def at(attr, frames, mode="discrete"):
@@ -90,7 +99,7 @@ def render(steps, label):
 <rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="12" fill="#0a0e0a" stroke="#1f3d24" stroke-width="2"/>
 <path d="M1 13 a12 12 0 0 1 12 -12 H{W - 13} a12 12 0 0 1 12 12 V40 H1Z" fill="#161b16"/>
 <circle cx="26" cy="21" r="6.5" fill="#ff5f57"/><circle cx="48" cy="21" r="6.5" fill="#febc2e"/><circle cx="70" cy="21" r="6.5" fill="#28c840"/>
-<text x="{W / 2}" y="26" fill="{C["dim"]}" font-size="13" text-anchor="middle" font-family="{FONT}">{TITLE}</text>
+{title_bar(title)}
 <g style="white-space:pre" xml:space="preserve" font-family="{FONT}" font-size="{SIZE}">{body_s}</g>
 <rect x="2" y="41" width="{W - 4}" height="{H - 43}" fill="url(#lines)" pointer-events="none"/>
 <rect x="2" y="41" width="{W - 4}" height="120" fill="url(#scan)"><animate attributeName="y" from="-80" to="{H}" dur="5s" repeatCount="indefinite"/></rect>

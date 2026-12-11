@@ -281,7 +281,7 @@ def render(user, repos, stars, langs, days):
 <rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="10" fill="url(#glow)"/>
 <path d="M1 13 a12 12 0 0 1 12 -12 H{W - 13} a12 12 0 0 1 12 12 V40 H1Z" fill="#161b16"/>
 <circle cx="26" cy="21" r="6.5" fill="#ff5f57"/><circle cx="48" cy="21" r="6.5" fill="#febc2e"/><circle cx="70" cy="21" r="6.5" fill="#28c840"/>
-<text x="{W / 2}" y="26" text-anchor="middle" fill="#7d8a7f" font-size="13" font-family="Consolas,Menlo,'DejaVu Sans Mono','Courier New',monospace">ashton@cebu: ~/portfolio — zsh</text>
+<rect x="334.2" y="10" width="191.6" height="22" rx="6" fill="#262c26"/><text x="430.0" y="26" fill="#e6edf3" font-size="14" font-weight="700" text-anchor="middle" font-family="Consolas,Menlo,'DejaVu Sans Mono','Courier New',monospace" xml:space="preserve">&gt; top --user esseeeeee</text>
 """
     tail = (f'<rect x="1" y="35" width="{W - 2}" height="{H - 36}" fill="url(#lines)" pointer-events="none"/>\n'
             f'<rect x="1" y="35" width="{W - 2}" height="120" fill="url(#band)" pointer-events="none">'
