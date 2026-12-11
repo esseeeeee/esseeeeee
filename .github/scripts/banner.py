@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Generate ashton-header.svg: the name typed out with a cursor and a small glitch.
+"""Generate ashton-title.svg: the name typed out with a cursor and a small glitch.
 
     ASHTON N. RUIZ█
 
 Colours match the stats panel (assets/terminal-stats.svg). Every few seconds
 the name glitches briefly: RGB split, a jitter and a shifted slice.
 
-Run: python .github/scripts/banner.py ashton-header.svg
+Run: python .github/scripts/banner.py ashton-title.svg
 """
 import base64
 import html
@@ -16,9 +16,9 @@ import sys
 USER = "esseeeeee"
 NAME = "ASHTON N. RUIZ"
 SUBTITLE = "Information Technology Student"
-OUT = sys.argv[1] if len(sys.argv) > 1 else "ashton-header.svg"
+OUT = sys.argv[1] if len(sys.argv) > 1 else "ashton-title.svg"
 
-W, H = 860, 215
+W, H = 860, 190
 PAD = 26
 GREEN, MUTED, BLUE, TEXT = "#00ff41", "#6e7681", "#3fb7ff", "#e6edf3"
 # Share Tech Mono (SIL OFL 1.1), embedded unmodified so it renders inside <img>
@@ -27,7 +27,7 @@ FONT = "'Share Tech Mono',Consolas,monospace"
 
 PROMPT = ""
 LINE = PROMPT + NAME
-CHAR_W = (W - 2 * PAD - 30) / len(LINE)   # leave room for the cursor
+CHAR_W = (W - 2 * PAD - 30) / len(LINE) * 0.85   # a bit under full width
 SIZE = CHAR_W / 0.54
 START, PER_CHAR = 0.5, 0.085              # typing timing (seconds)
 GLITCH_CYCLE = 4.0
