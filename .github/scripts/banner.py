@@ -1,20 +1,20 @@
 #!/usr/bin/env python3
-"""Generate ashton-thin.svg: name + subtitle in a hand-built segmented font.
+"""Generate ashton-big.svg: name + subtitle in a hand-built segmented font.
 
 Letters are drawn from rounded bars on a small grid, with gaps at the
 corners (a segment-display look). No font file is needed, so it renders the
 same everywhere. The name types in with a cursor; both lines glitch.
 
-Run: python .github/scripts/banner.py ashton-thin.svg
+Run: python .github/scripts/banner.py ashton-big.svg
 """
 import html
 import sys
 
 NAME = "ASHTON N. RUIZ"
 SUBTITLE = "Information Technology Student"
-OUT = sys.argv[1] if len(sys.argv) > 1 else "ashton-thin.svg"
+OUT = sys.argv[1] if len(sys.argv) > 1 else "ashton-big.svg"
 
-W, H = 860, 158
+W, H = 860, 178
 GREEN, SUB_FILL, BG, BORDER = "#00ff41", "#c9d1d9", "#0d1117", "#1f3d24"
 
 # Thin pixel glyphs: (first_row, rows). Caps sit on rows 0-6, lowercase
@@ -121,7 +121,7 @@ def glitchy(ref, fill, bursts, shift, slice_y, slice_h, rgb=3):
 def build():
     # name: ~70% of the width
     _, name_units = layout(NAME)
-    u = 600 / name_units
+    u = 700 / name_units
     cursor_w = u * 2
     name_x = (W - (name_units * u + u * 1.2 + cursor_w)) / 2
     name_top = 30
