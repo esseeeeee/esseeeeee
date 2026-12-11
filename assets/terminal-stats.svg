@@ -26,7 +26,7 @@
 <text x="26" y="160" xml:space="preserve" class="t r" style="animation-delay:0.61s"><tspan class="g">[+]</tspan> <tspan class="m">repos       </tspan><tspan class="m">:</tspan> 16 owned / 16 public</text>
 <text x="26" y="181" xml:space="preserve" class="t r" style="animation-delay:0.73s"><tspan class="g">[+]</tspan> <tspan class="m">stars       </tspan><tspan class="m">:</tspan> 0</text>
 <text x="26" y="202" xml:space="preserve" class="t r" style="animation-delay:0.85s"><tspan class="g">[+]</tspan> <tspan class="m">followers   </tspan><tspan class="m">:</tspan> 1</text>
-<text x="26" y="223" xml:space="preserve" class="t r" style="animation-delay:0.97s"><tspan class="g">[+]</tspan> <tspan class="m">commits/1y  </tspan><tspan class="m">:</tspan> 148 contributions</text>
+<text x="26" y="223" xml:space="preserve" class="t r" style="animation-delay:0.97s"><tspan class="g">[+]</tspan> <tspan class="m">commits/1y  </tspan><tspan class="m">:</tspan> 149 contributions</text>
 <text x="26" y="244" xml:space="preserve" class="t r" style="animation-delay:1.09s"><tspan class="g">[+]</tspan> <tspan class="m">active days </tspan><tspan class="m">:</tspan> 16 / 370</text>
 <text x="26" y="265" xml:space="preserve" class="t r" style="animation-delay:1.21s"><tspan class="g">[+]</tspan> <tspan class="m">streak      </tspan><tspan class="m">:</tspan> 2d now · 4d best</text>
 <text x="26" y="286" xml:space="preserve" class="t r" style="animation-delay:1.33s"><tspan class="g">[+]</tspan> <tspan class="m">last ping   </tspan><tspan class="m">:</tspan> 2026-12-11</text>
@@ -494,7 +494,7 @@
 <rect x="746.5" y="409" width="11" height="11" rx="2" fill="#00c932"><title>2026-11-20: 22</title></rect>
 <rect x="760.5" y="409" width="11" height="11" rx="2" fill="#0b8a2e"><title>2026-11-27: 17</title></rect>
 <rect x="774.5" y="409" width="11" height="11" rx="2" fill="#00c932"><title>2026-12-04: 21</title></rect>
-<rect x="788.5" y="409" width="11" height="11" rx="2" fill="#0a4d1c"><title>2026-12-11: 1</title></rect>
+<rect x="788.5" y="409" width="11" height="11" rx="2" fill="#0a4d1c"><title>2026-12-11: 2</title></rect>
 <rect x="60.5" y="423" width="11" height="11" rx="2" fill="#112117"><title>2025-12-13: 0</title></rect>
 <rect x="74.5" y="423" width="11" height="11" rx="2" fill="#112117"><title>2025-12-20: 0</title></rect>
 <rect x="88.5" y="423" width="11" height="11" rx="2" fill="#112117"><title>2025-12-27: 0</title></rect>
@@ -548,7 +548,7 @@
 <rect x="760.5" y="423" width="11" height="11" rx="2" fill="#0b8a2e"><title>2026-11-28: 18</title></rect>
 <rect x="774.5" y="423" width="11" height="11" rx="2" fill="#112117"><title>2026-12-05: 0</title></rect>
 </g>
-<text x="26" y="453" xml:space="preserve" class="t s r" style="animation-delay:2.29s"><tspan class="m">148 hits in the last 52 weeks</tspan></text>
+<text x="26" y="453" xml:space="preserve" class="t s r" style="animation-delay:2.29s"><tspan class="m">149 hits in the last 52 weeks</tspan></text>
 <text x="834" y="453" text-anchor="end" class="t s r" style="animation-delay:2.41s"><tspan class="m">less </tspan><tspan fill="#112117">■</tspan> <tspan fill="#0a4d1c">■</tspan> <tspan fill="#0b8a2e">■</tspan> <tspan fill="#00c932">■</tspan> <tspan fill="#00ff41">■</tspan><tspan class="m"> more</tspan></text>
 <text x="26" y="484" xml:space="preserve" class="t r" style="animation-delay:2.41s"><tspan class="g">root@esseeeeee</tspan><tspan class="m">:</tspan><tspan class="b">~</tspan><tspan class="m">$ </tspan></text>
 <rect class="cur r" x="177.7" y="471" width="9" height="16" fill="#00ff41" style="animation-delay:2.66s"/>
