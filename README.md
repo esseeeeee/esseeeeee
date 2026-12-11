@@ -13,7 +13,7 @@
 
 <a href="https://esseeeeee.github.io"><img src="https://img.shields.io/badge/%3E_portfolio-0d1117?style=for-the-badge&logo=gnubash&logoColor=00ff41&labelColor=0d1117&color=00ff41" /></a>
 <a href="mailto:ashtonnabua10@gmail.com"><img src="https://img.shields.io/badge/%3E_email_me-0d1117?style=for-the-badge&logo=gmail&logoColor=00ff41" /></a>
-<img src="https://komarev.com/ghpvc/?username=esseeeeee&color=00ff41&style=for-the-badge&label=%3E_VISITORS" />
+<img src="https://komarev.com/ghpvc/?username=esseeeeee&color=00ff41&style=for-the-badge&label=%E2%80%BA_VISITORS" />
 
 </div>
 
@@ -60,8 +60,8 @@
 ### `> top --user esseeeeee`
 
 <p align="center">
-  <img height="170" src="https://github-readme-stats.vercel.app/api?username=esseeeeee&show_icons=true&hide_border=true&bg_color=0d1117&title_color=00ff41&icon_color=00ff41&text_color=c9d1d9&ring_color=00ff41" />
-  <img height="170" src="https://github-readme-stats.vercel.app/api/top-langs/?username=esseeeeee&layout=compact&hide_border=true&bg_color=0d1117&title_color=00ff41&text_color=c9d1d9" />
+  <img height="170" src="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=esseeeeee&theme=github_dark" alt="GitHub stats" />
+  <img height="170" src="https://github-profile-summary-cards.vercel.app/api/cards/most-commit-language?username=esseeeeee&theme=github_dark" alt="Top languages" />
 </p>
 
 <p align="center">
@@ -69,7 +69,7 @@
 </p>
 
 <p align="center">
-  <img width="100%" src="https://github-readme-activity-graph.vercel.app/graph?username=esseeeeee&bg_color=0d1117&color=00ff41&line=00ff41&point=ffffff&area=true&area_color=00ff41&hide_border=true&title_color=00ff41" />
+  <img width="100%" src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=esseeeeee&theme=github_dark" alt="Contribution activity" />
 </p>
 
 ---
