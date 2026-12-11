@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="66" viewBox="0 0 860 66" role="img" aria-label="MISSIONS — featured projects">
+<title>MISSIONS</title>
+<defs>
+  <pattern id="dotsR" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle cx="4" cy="4" r="1.8" fill="#e8132b"/></pattern>
+  <pattern id="dotsB" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle cx="4" cy="4" r="1.6" fill="#2ec5ff"/></pattern>
+  <pattern id="dotsW" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle cx="3" cy="3" r="1.1" fill="#fff"/></pattern>
+  <radialGradient id="gTR" cx="100%" cy="0%" r="65%"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient>
+  <radialGradient id="gBL" cx="0%" cy="100%" r="60%"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient>
+  <mask id="mTR"><rect width="860" height="66" fill="url(#gTR)"/></mask>
+  <mask id="mBL"><rect width="860" height="66" fill="url(#gBL)"/></mask></defs>
+<g transform="skewX(-10)">
+  <rect x="22" y="8" width="216" height="48" fill="#e8132b" stroke="#0a0a0f" stroke-width="3"/>
+  <rect x="22" y="8" width="216" height="48" fill="url(#dotsW)" opacity=".15"/>
+</g>
+<g transform="translate(40 46) skewX(-10)"><text x="-5" y="4" font-family="Bangers,Impact,'Arial Black','Helvetica Neue',sans-serif" font-size="34" font-weight="900" text-anchor="start" letter-spacing="2" fill="#2ec5ff">MISSIONS</text><text x="7" y="0" font-family="Bangers,Impact,'Arial Black','Helvetica Neue',sans-serif" font-size="34" font-weight="900" text-anchor="start" letter-spacing="2" fill="#e8132b" opacity="0">MISSIONS<animate attributeName="opacity" values="0;1;0;1;0;1;0" keyTimes="0;0.62;0.66;0.7;0.72;0.9;0.93" calcMode="discrete" dur="4.2s" repeatCount="indefinite"/></text><text x="-9" y="0" font-family="Bangers,Impact,'Arial Black','Helvetica Neue',sans-serif" font-size="34" font-weight="900" text-anchor="start" letter-spacing="2" fill="#2ec5ff" opacity="0">MISSIONS<animate attributeName="opacity" values="0;1;0;1;0;1;0" keyTimes="0;0.62;0.66;0.7;0.72;0.9;0.93" calcMode="discrete" dur="4.2s" repeatCount="indefinite"/></text><text x="0" y="0" font-family="Bangers,Impact,'Arial Black','Helvetica Neue',sans-serif" font-size="34" font-weight="900" text-anchor="start" letter-spacing="2" fill="#f5f5f5" stroke="#0a0a0f" stroke-width="3.0" stroke-linejoin="round" paint-order="stroke">MISSIONS</text><text x="0" y="0" font-family="Bangers,Impact,'Arial Black','Helvetica Neue',sans-serif" font-size="34" font-weight="900" text-anchor="start" letter-spacing="2" fill="url(#dotsW)" opacity=".18">MISSIONS</text></g>
+<text x="260" y="42" font-family="Bangers,Impact,'Arial Black','Helvetica Neue',sans-serif" font-size="18" letter-spacing="2" fill="#2ec5ff">// featured projects</text>
+<g stroke="#ffffff" stroke-width="1.2" opacity="0.18"><line x1="860" y1="0" x2="800.0" y2="0.0"/><line x1="860" y1="0" x2="804.4" y2="22.5"/><line x1="860" y1="0" x2="817.6" y2="42.4"/><line x1="860" y1="0" x2="837.5" y2="55.6"/><line x1="860" y1="0" x2="860.0" y2="60.0"/><path d="M842.0,0.0 Q845.9,2.7 843.3,6.7 Q848.0,7.9 847.3,12.7 Q852.1,12.0 853.3,16.7 Q857.3,14.1 860.0,18.0" fill="none"/><path d="M827.0,0.0 Q834.1,5.0 829.4,12.4 Q838.0,14.6 836.7,23.3 Q845.4,22.0 847.6,30.6 Q855.0,25.9 860.0,33.0" fill="none"/><path d="M812.0,0.0 Q822.3,7.3 815.5,18.0 Q828.0,21.2 826.1,33.9 Q838.8,32.0 842.0,44.5 Q852.7,37.7 860.0,48.0" fill="none"/><path d="M800.0,0.0 Q812.9,9.2 804.4,22.5 Q820.0,26.5 817.6,42.4 Q833.5,40.0 837.5,55.6 Q850.8,47.1 860.0,60.0" fill="none"/></g>
+</svg>
