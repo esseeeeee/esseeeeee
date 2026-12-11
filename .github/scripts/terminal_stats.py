@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render a comic-style (Spider-Sense scan) GitHub stats panel as an animated SVG.
+"""Render a hacker-terminal style GitHub stats panel as an animated SVG.
 
 Uses only public data (REST API + the public contributions calendar), so it
 runs locally or in GitHub Actions. Set GITHUB_TOKEN to avoid rate limits.
@@ -13,16 +13,16 @@ import sys
 import urllib.request
 
 USER = os.environ.get("STATS_USER", "esseeeeee")
-OUT = sys.argv[1] if len(sys.argv) > 1 else "assets/v-stats.svg"
+OUT = sys.argv[1] if len(sys.argv) > 1 else "assets/term-stats.svg"
 TOKEN = os.environ.get("GITHUB_TOKEN", "")
 
-GREEN = "#ff1f3d"
-DIM = "#8a1a2b"
+GREEN = "#00ff41"
+DIM = "#1f7a35"
 TEXT = "#c9d1d9"
 MUTED = "#6e7681"
-BG = "#0b090b"
-BORDER = "#4a1019"
-LEVELS = ["#22121a", "#5e0e1b", "#b0142f", "#e0193a", "#ff1f3d"]
+BG = "#0a0e0a"
+BORDER = "#1f3d24"
+LEVELS = ["#112117", "#0a4d1c", "#0b8a2e", "#00c932", "#00ff41"]
 FONT = "'Fira Code','JetBrains Mono',Consolas,'Courier New',monospace"
 
 
@@ -119,7 +119,7 @@ def render(user, repos, stars, langs, days):
 
     def prompt(y, cmd):
         """Prompt appears, then the command is typed character by character."""
-        head = ""
+        head = "ashton@cebu:~$ "
         x0 = PAD + len(head) * CHAR_W
         start = t[0]
         frames = [(0, x0)]
@@ -130,7 +130,8 @@ def render(user, repos, stars, langs, days):
                      + at("width", [(f0, v - PAD + 2) for f0, v in frames]) + "</rect></clipPath>")
         parts.append(
             f'<g clip-path="url(#{cid})" opacity="0">{show(start)}'
-            f'<text x="{PAD}" y="{y}" xml:space="preserve" class="cap" textLength="{len(cmd) * CHAR_W:.1f}" lengthAdjust="spacingAndGlyphs">{esc(cmd)}</text></g>'
+            f'<text x="{PAD}" y="{y}" xml:space="preserve" class="t" textLength="{len(head + cmd) * CHAR_W:.1f}" lengthAdjust="spacing"><tspan class="pu">ashton@cebu</tspan>'
+            f'<tspan class="pm">:</tspan><tspan class="pt">~</tspan><tspan class="pm">$ </tspan><tspan class="g">{esc(cmd)}</tspan></text></g>'
         )
         # typing cursor rides along while typing
         if cmd:
@@ -146,41 +147,41 @@ def render(user, repos, stars, langs, days):
     last = max((d[0] for d in days if d[4] > 0), default="never")
 
     # ---- recon -------------------------------------------------------------
-    y = 40
-    prompt(y, "SPIDER-SENSE SCAN")
+    y = 78
+    prompt(y, f"top --user {USER}")
     y += LH
-    label = f"// locking on github.com/{USER} "
-    text(PAD, y, f'<tspan class="b">//</tspan> locking on github.com/{esc(USER)}', t[0], chars=len(label) - 1)
+    label = f"[*] resolving github.com/{USER} "
+    text(PAD, y, f'<tspan class="d">[*]</tspan> resolving github.com/{esc(USER)}', t[0], chars=len(label) - 1)
     dots_x = PAD + len(label) * CHAR_W
     n_dots = 13
     for i in range(n_dots):
         text(f"{dots_x + i * CHAR_W:.1f}", y, '<tspan class="d">.</tspan>', t[0] + 0.1 + i * 0.06)
     t[0] += 0.1 + n_dots * 0.06 + 0.15
-    text(f"{dots_x + (n_dots + 1) * CHAR_W:.1f}", y, '<tspan class="y">TINGLING!</tspan>', t[0])
+    text(f"{dots_x + (n_dots + 1) * CHAR_W:.1f}", y, '<tspan class="g">[ OK ]</tspan>', t[0])
     t[0] += 0.25
     y += LH + 6
 
     info = [
-        ("hero", f"{user['login']}"),
-        ("on duty", f"{up}  (since {since})"),
+        ("user", f"{user['login']}"),
+        ("uptime", f"{up}  (since {since})"),
         ("repos", f"{len(repos)} owned / {user['public_repos']} public"),
         ("stars", f"{stars}"),
         ("followers", f"{user['followers']}"),
-        ("swings/1y", f"{total} contributions"),
+        ("commits/1y", f"{total} contributions"),
         ("active days", f"{active} / {len(days)}"),
         ("streak", f"{cur}d now · {best}d best"),
-        ("last swing", last),
+        ("last ping", last),
     ]
     info_top = y
     for k, v in info:
-        text(PAD, y, f'<tspan class="g">◆</tspan> <tspan class="y">{k.upper():<12}</tspan> {esc(v)}', t[0])
+        text(PAD, y, f'<tspan class="g">[+]</tspan> <tspan class="m">{k:<12}:</tspan> {esc(v)}', t[0])
         t[0] += 0.09
         y += LH
     info_bottom = y
 
     # ---- languages (right column) -----------------------------------------
     lx, ly = 470, info_top
-    text(lx, ly, '<tspan class="y">POWER LEVELS</tspan> <tspan class="m">// top languages</tspan>', t[0])
+    text(lx, ly, '<tspan class="g">&gt;&gt;</tspan> <tspan class="m">lang --top 6 --by bytes</tspan>', t[0])
     t[0] += 0.2
     ly += LH + 4
     tot = sum(langs.values()) or 1
@@ -194,7 +195,7 @@ def render(user, repos, stars, langs, days):
         text(lx, ly, esc(name[:12]), row_t)
         for i in range(segs):
             parts.append(f'<rect x="{bar_x + i * (seg_w + seg_gap)}" y="{ly - 11}" width="{seg_w}" height="12" '
-                         f'fill="#3d1219" opacity="0">{show(row_t)}</rect>')
+                         f'fill="#173d22" opacity="0">{show(row_t)}</rect>')
         for i in range(filled):
             parts.append(f'<rect x="{bar_x + i * (seg_w + seg_gap)}" y="{ly - 11}" width="{seg_w}" height="12" '
                          f'fill="{GREEN}" opacity="0">{show(row_t + 0.05 + i * 0.035)}</rect>')
@@ -205,7 +206,7 @@ def render(user, repos, stars, langs, days):
 
     # ---- activity grid -----------------------------------------------------
     y = max(info_bottom, ly) + 18
-    prompt(y, "WEB ACTIVITY // LAST 52 WEEKS")
+    prompt(y, "./activity --last 52w --render blocks")
     y += 14
     cols = max((d[2] for d in days), default=52) + 1
     cell, gap = 11, 3
@@ -221,7 +222,7 @@ def render(user, repos, stars, langs, days):
         anim = ""
         if level:
             # flash bright as the scanner passes, then settle on the real level
-            anim = at("fill", [(0, LEVELS[0]), (lit, "#ffc2cc"), (lit + 0.12, LEVELS[level])])
+            anim = at("fill", [(0, LEVELS[0]), (lit, "#b6ffc8"), (lit + 0.12, LEVELS[level])])
         parts.append(f'<rect x="{x:.1f}" y="{y + row * (cell + gap)}" width="{cell}" height="{cell}" rx="2" '
                      f'fill="{fill}"><title>{date}: {n}</title>{anim}</rect>')
     parts.append("</g>")
@@ -234,15 +235,18 @@ def render(user, repos, stars, langs, days):
     t[0] = t0 + 0.1 + sweep + 0.2
     y += 7 * (cell + gap) + 16
     legend = " ".join(f'<tspan fill="{c}">■</tspan>' for c in LEVELS)
-    text(PAD, y, f'<tspan class="m">{total} swings in the last 52 weeks</tspan>', t[0], cls="t s")
+    text(PAD, y, f'<tspan class="m">{total} hits in the last 52 weeks</tspan>', t[0], cls="t s")
     text(W - PAD, y, f'<tspan class="m">less </tspan>{legend}<tspan class="m"> more</tspan>', t[0], cls="t s", anchor="end")
     t[0] += 0.3
     y += LH + 10
 
     # ---- idle prompt with blinking cursor ---------------------------------
-    parts.append(f'<g opacity="0">{show(t[0])}<g transform="translate({W / 2} {y - 8}) skewX(-8)">'
-                 f'<rect x="-120" y="-20" width="240" height="32" fill="#ffe14d" stroke="#0a0a0f" stroke-width="3"/>'
-                 f'<text x="0" y="4" text-anchor="middle" class="cap" style="fill:#0a0a0f">THWIP! SCAN COMPLETE</text></g></g>')
+    text(PAD, y, f'<tspan class="pu">ashton@cebu</tspan><tspan class="pm">:</tspan>'
+                 f'<tspan class="pt">~</tspan><tspan class="pm">$</tspan>', t[0], chars=len("ashton@cebu:~$"))
+    cursor_x = PAD + len("ashton@cebu:~$ ") * CHAR_W
+    parts.append(f'<g opacity="0">{show(t[0])}<rect x="{cursor_x:.1f}" y="{y - 13}" width="9" height="16" fill="{GREEN}">'
+                 f'<animate attributeName="opacity" values="1;0" keyTimes="0;0.5" calcMode="discrete" dur="1s" '
+                 f'repeatCount="indefinite"/></rect></g>')
     H = y + 24
     cycle = t[0] + HOLD
 
@@ -261,29 +265,27 @@ def render(user, repos, stars, langs, days):
     style = f"""
     .t {{ font: 14px {FONT}; fill: {TEXT}; white-space: pre; }}
     .s {{ font-size: 12px; }}
-    .g {{ fill: {GREEN}; }} .b {{ fill: #2ec5ff; }} .m {{ fill: {MUTED}; }}
-    .pu {{ fill: #2ec5ff; }} .pm {{ fill: #8e8e93; }} .pt {{ fill: #ff4d6a; }}
-    .d {{ fill: {DIM}; }} .y {{ fill: #ffe14d; }}
-    .cap {{ font: 900 18px Bangers,Impact,'Arial Black',sans-serif; letter-spacing: 1.5px; fill: {GREEN}; stroke: #0a0a0f; stroke-width: 3px; paint-order: stroke; }}
+    .g {{ fill: {GREEN}; }} .b {{ fill: #3fb7ff; }} .m {{ fill: {MUTED}; }}
+    .pu {{ fill: #5ac8fa; }} .pm {{ fill: #8e8e93; }} .pt {{ fill: #bf5af2; }}
+    .d {{ fill: {DIM}; }}
     """
-    head = f"""<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Comic-style GitHub stats for {esc(USER)}">
+    head = f"""<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Terminal-style GitHub stats for {esc(USER)}">
 <title>{esc(USER)} — GitHub stats</title>
 <defs>
-  <pattern id="dotsR" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle cx="4" cy="4" r="1.8" fill="#e8132b"/></pattern>
-  <pattern id="dotsB" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle cx="4" cy="4" r="1.6" fill="#2ec5ff"/></pattern>
-  <radialGradient id="gTR" cx="100%" cy="0%" r="55%"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient>
-  <radialGradient id="gBL" cx="0%" cy="100%" r="50%"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient>
-  <mask id="mTR"><rect width="100%" height="100%" fill="url(#gTR)"/></mask><mask id="mBL"><rect width="100%" height="100%" fill="url(#gBL)"/></mask>
-  <linearGradient id="band" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff1f3d" stop-opacity="0"/><stop offset=".5" stop-color="#ff1f3d" stop-opacity=".06"/><stop offset="1" stop-color="#ff1f3d" stop-opacity="0"/></linearGradient>
-  <radialGradient id="glow" cx="50%" cy="0%" r="80%"><stop offset="0" stop-color="#ff1f3d" stop-opacity=".07"/><stop offset="1" stop-color="#ff1f3d" stop-opacity="0"/></radialGradient>
+  <pattern id="lines" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="2" fill="#000" opacity=".18"/></pattern>
+  <linearGradient id="band" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#00ff41" stop-opacity="0"/><stop offset=".5" stop-color="#00ff41" stop-opacity=".06"/><stop offset="1" stop-color="#00ff41" stop-opacity="0"/></linearGradient>
+  <radialGradient id="glow" cx="50%" cy="0%" r="80%"><stop offset="0" stop-color="#00ff41" stop-opacity=".07"/><stop offset="1" stop-color="#00ff41" stop-opacity="0"/></radialGradient>
 </defs>
 <style>{style}</style>
-<rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="12" fill="{BG}"/>
-<rect width="{W}" height="{H}" fill="url(#dotsR)" opacity=".3" mask="url(#mTR)"/>
-<rect width="{W}" height="{H}" fill="url(#dotsB)" opacity=".25" mask="url(#mBL)"/>
+<rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="12" fill="{BG}" stroke="{BORDER}" stroke-width="2"/>
 <rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="10" fill="url(#glow)"/>
+<path d="M1 13 a12 12 0 0 1 12 -12 H{W - 13} a12 12 0 0 1 12 12 V40 H1Z" fill="#161b16"/>
+<circle cx="26" cy="21" r="6.5" fill="#ff5f57"/><circle cx="48" cy="21" r="6.5" fill="#febc2e"/><circle cx="70" cy="21" r="6.5" fill="#28c840"/>
+<rect x="334.2" y="10" width="191.6" height="22" rx="6" fill="#262c26"/><text x="430.0" y="26" fill="#e6edf3" font-size="14" font-weight="700" text-anchor="middle" font-family="Consolas,Menlo,'DejaVu Sans Mono','Courier New',monospace" xml:space="preserve">&gt; top --user esseeeeee</text>
 """
-    tail = f'<rect x="1.5" y="1.5" width="{W - 3}" height="{H - 3}" rx="12" fill="none" stroke="#f5f5f5" stroke-width="3"/>\n</svg>\n'
+    tail = (f'<rect x="1" y="35" width="{W - 2}" height="{H - 36}" fill="url(#lines)" pointer-events="none"/>\n'
+            f'<rect x="1" y="35" width="{W - 2}" height="120" fill="url(#band)" pointer-events="none">'
+            f'<animate attributeName="y" from="-80" to="{H}" dur="5s" repeatCount="indefinite"/></rect>\n</svg>\n')
     return head + body + "\n" + tail
 
 
