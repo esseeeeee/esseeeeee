@@ -85,25 +85,60 @@ def streaks(days):
     return current, best
 
 
+HOLD = 7.0          # seconds the finished screen stays up before the loop restarts
+CHAR_W = 8.4       # approx monospace advance at 14px (Fira Code / Consolas)
+TYPE_SPEED = 0.055  # seconds per typed character
+
+
 def render(user, repos, stars, langs, days):
+    """Build the SVG. Every animation loops: type, print, hold, clear, repeat.
+
+    Animations are SMIL with calcMode=discrete over one shared cycle, so the
+    whole screen restarts in sync. Timings are collected first and turned into
+    keyTimes once the cycle length is known.
+    """
     W, PAD, LH = 860, 26, 21
     esc = html.escape
-    parts = []
-    delay = [0.0]
+    parts, anims = [], []
+    t = [0.3]
 
-    def line(x, y, content, cls="t", step=0.12):
-        parts.append(
-            f'<text x="{x}" y="{y}" xml:space="preserve" class="{cls} r" style="animation-delay:{delay[0]:.2f}s">{content}</text>'
-        )
-        delay[0] += step
+    def at(attr, frames):
+        """frames: [(time, value), ...]; first value holds from 0."""
+        anims.append((attr, frames))
+        return f"@@A{len(anims) - 1}@@"
+
+    def show(when):
+        return at("opacity", [(0, 0), (when, 1)])
+
+    def text(x, y, content, when, cls="t", anchor=None, chars=None):
+        extra = f' text-anchor="{anchor}"' if anchor else ""
+        if chars:
+            extra += f' textLength="{chars * CHAR_W:.1f}" lengthAdjust="spacing"'
+        parts.append(f'<text x="{x}" y="{y}" xml:space="preserve" class="{cls}"{extra} opacity="0">'
+                     f'{content}{show(when)}</text>')
 
     def prompt(y, cmd):
-        line(
-            PAD, y,
-            f'<tspan class="g">root@{esc(USER)}</tspan><tspan class="m">:</tspan>'
-            f'<tspan class="b">~</tspan><tspan class="m">$ </tspan>{esc(cmd)}',
-            step=0.25,
+        """Prompt appears, then the command is typed character by character."""
+        head = f"root@{USER}:~$ "
+        x0 = PAD + len(head) * CHAR_W
+        start = t[0]
+        frames = [(0, x0)]
+        for i in range(1, len(cmd) + 1):
+            frames.append((start + 0.25 + i * TYPE_SPEED, x0 + i * CHAR_W))
+        cid = f"clip{len(parts)}"
+        parts.append(f'<clipPath id="{cid}"><rect x="{PAD - 2}" y="{y - 16}" height="22" width="{x0 - PAD + 2}">'
+                     + at("width", [(f0, v - PAD + 2) for f0, v in frames]) + "</rect></clipPath>")
+        parts.append(
+            f'<g clip-path="url(#{cid})" opacity="0">{show(start)}'
+            f'<text x="{PAD}" y="{y}" xml:space="preserve" class="t" textLength="{len(head + cmd) * CHAR_W:.1f}" lengthAdjust="spacing"><tspan class="g">root@{esc(USER)}</tspan>'
+            f'<tspan class="m">:</tspan><tspan class="b">~</tspan><tspan class="m">$ </tspan>{esc(cmd)}</text></g>'
         )
+        # typing cursor rides along while typing
+        if cmd:
+            parts.append(f'<rect y="{y - 13}" width="9" height="16" fill="{GREEN}" opacity="0">'
+                         + at("x", [(f0, v) for f0, v in frames])
+                         + at("opacity", [(0, 0), (start, 1), (frames[-1][0] + 0.15, 0)]) + "</rect>")
+        t[0] = frames[-1][0] + 0.35
 
     up, since = uptime(user["created_at"])
     total = sum(d[4] for d in days)
@@ -111,11 +146,19 @@ def render(user, repos, stars, langs, days):
     cur, best = streaks(days)
     last = max((d[0] for d in days if d[4] > 0), default="never")
 
+    # ---- recon -------------------------------------------------------------
     y = 70
     prompt(y, f"./recon --target {USER}")
     y += LH
-    line(PAD, y, '<tspan class="d">[*]</tspan> resolving github.com/' + esc(USER)
-         + ' <tspan class="d">.............</tspan> <tspan class="g">[ OK ]</tspan>')
+    label = f"[*] resolving github.com/{USER} "
+    text(PAD, y, f'<tspan class="d">[*]</tspan> resolving github.com/{esc(USER)}', t[0], chars=len(label) - 1)
+    dots_x = PAD + len(label) * CHAR_W
+    n_dots = 13
+    for i in range(n_dots):
+        text(f"{dots_x + i * CHAR_W:.1f}", y, '<tspan class="d">.</tspan>', t[0] + 0.1 + i * 0.06)
+    t[0] += 0.1 + n_dots * 0.06 + 0.15
+    text(f"{dots_x + (n_dots + 1) * CHAR_W:.1f}", y, '<tspan class="g">[ OK ]</tspan>', t[0])
+    t[0] += 0.25
     y += LH + 6
 
     info = [
@@ -131,16 +174,15 @@ def render(user, repos, stars, langs, days):
     ]
     info_top = y
     for k, v in info:
-        line(PAD, y, f'<tspan class="g">[+]</tspan> <tspan class="m">{k:<12}</tspan>'
-             f'<tspan class="m">:</tspan> {esc(v)}')
+        text(PAD, y, f'<tspan class="g">[+]</tspan> <tspan class="m">{k:<12}:</tspan> {esc(v)}', t[0])
+        t[0] += 0.09
         y += LH
     info_bottom = y
 
-    # languages, right column, aligned with the info block
+    # ---- languages (right column) -----------------------------------------
     lx, ly = 470, info_top
-    delay_save = delay[0]
-    delay[0] = 0.8
-    line(lx, ly, '<tspan class="g">&gt;&gt;</tspan> <tspan class="m">lang --top 6 --by bytes</tspan>')
+    text(lx, ly, '<tspan class="g">&gt;&gt;</tspan> <tspan class="m">lang --top 6 --by bytes</tspan>', t[0])
+    t[0] += 0.2
     ly += LH + 4
     tot = sum(langs.values()) or 1
     top = sorted(langs.items(), key=lambda kv: -kv[1])[:6]
@@ -149,19 +191,20 @@ def render(user, repos, stars, langs, days):
     for name, size in top:
         pct = size / tot * 100
         filled = max(1, round(pct / 100 * segs))
-        line(lx, ly, esc(name[:12]))
-        blocks = [f'<g class="r" style="animation-delay:{delay[0] - 0.12:.2f}s">']
+        row_t = t[0]
+        text(lx, ly, esc(name[:12]), row_t)
         for i in range(segs):
-            fill = GREEN if i < filled else "#173d22"
-            blocks.append(f'<rect x="{bar_x + i * (seg_w + seg_gap)}" y="{ly - 11}" width="{seg_w}" height="12" fill="{fill}"/>')
-        blocks.append("</g>")
-        parts.extend(blocks)
-        parts.append(f'<text x="{W - PAD}" y="{ly}" text-anchor="end" class="t m r" '
-                     f'style="animation-delay:{delay[0] - 0.12:.2f}s">{pct:.1f}%</text>')
+            parts.append(f'<rect x="{bar_x + i * (seg_w + seg_gap)}" y="{ly - 11}" width="{seg_w}" height="12" '
+                         f'fill="#173d22" opacity="0">{show(row_t)}</rect>')
+        for i in range(filled):
+            parts.append(f'<rect x="{bar_x + i * (seg_w + seg_gap)}" y="{ly - 11}" width="{seg_w}" height="12" '
+                         f'fill="{GREEN}" opacity="0">{show(row_t + 0.05 + i * 0.035)}</rect>')
+        text(W - PAD, ly, f"{pct:.1f}%", row_t + 0.05 + filled * 0.035, cls="t m", anchor="end")
+        t[0] = row_t + 0.12
         ly += LH
-    delay[0] = max(delay_save, delay[0])
+    t[0] += 0.3
 
-    # contribution grid
+    # ---- activity grid -----------------------------------------------------
     y = max(info_bottom, ly) + 18
     prompt(y, "./activity --last 52w --render blocks")
     y += 14
@@ -169,46 +212,67 @@ def render(user, repos, stars, langs, days):
     cell, gap = 11, 3
     grid_w = cols * (cell + gap) - gap
     gx = PAD + (W - 2 * PAD - grid_w) / 2
-    grid = [f'<g class="r" style="animation-delay:{delay[0]:.2f}s">']
+    sweep = 1.6
+    t0 = t[0]
+    parts.append(f'<g opacity="0">{show(t0)}')
     for date, row, col, level, n in days:
-        grid.append(
-            f'<rect x="{gx + col * (cell + gap):.1f}" y="{y + row * (cell + gap)}" width="{cell}" '
-            f'height="{cell}" rx="2" fill="{LEVELS[level]}"><title>{date}: {n}</title></rect>'
-        )
-    grid.append("</g>")
-    parts.extend(grid)
-    delay[0] += 0.4
+        x = gx + col * (cell + gap)
+        lit = t0 + 0.1 + col / cols * sweep
+        fill = LEVELS[0]
+        anim = ""
+        if level:
+            # flash bright as the scanner passes, then settle on the real level
+            anim = at("fill", [(0, LEVELS[0]), (lit, "#b6ffc8"), (lit + 0.12, LEVELS[level])])
+        parts.append(f'<rect x="{x:.1f}" y="{y + row * (cell + gap)}" width="{cell}" height="{cell}" rx="2" '
+                     f'fill="{fill}"><title>{date}: {n}</title>{anim}</rect>')
+    parts.append("</g>")
+    grid_h = 7 * (cell + gap) - gap
+    # scanner bar sweeping across the grid
+    parts.append(f'<rect y="{y - 3}" width="3" height="{grid_h + 6}" fill="{GREEN}" opacity="0">'
+                 + at("x", [(0, gx), (t0 + 0.1, gx)] + [
+                     (t0 + 0.1 + c / cols * sweep, gx + c * (cell + gap) + cell + 1) for c in range(cols)])
+                 + at("opacity", [(0, 0), (t0 + 0.1, 0.8), (t0 + 0.1 + sweep + 0.05, 0)]) + "</rect>")
+    t[0] = t0 + 0.1 + sweep + 0.2
     y += 7 * (cell + gap) + 16
     legend = " ".join(f'<tspan fill="{c}">■</tspan>' for c in LEVELS)
-    line(PAD, y, f'<tspan class="m">{total} hits in the last 52 weeks</tspan>', cls="t s")
-    parts.append(
-        f'<text x="{W - PAD}" y="{y}" text-anchor="end" class="t s r" '
-        f'style="animation-delay:{delay[0]:.2f}s"><tspan class="m">less </tspan>{legend}'
-        f'<tspan class="m"> more</tspan></text>'
-    )
+    text(PAD, y, f'<tspan class="m">{total} hits in the last 52 weeks</tspan>', t[0], cls="t s")
+    text(W - PAD, y, f'<tspan class="m">less </tspan>{legend}<tspan class="m"> more</tspan>', t[0], cls="t s", anchor="end")
+    t[0] += 0.3
     y += LH + 10
-    prompt(y, "")
-    cursor_x = PAD + len(f"root@{USER}:~$ ") * 8.43
-    parts.append(
-        f'<rect class="cur r" x="{cursor_x:.1f}" y="{y - 13}" width="9" height="16" fill="{GREEN}" '
-        f'style="animation-delay:{delay[0]:.2f}s"/>'
-    )
+
+    # ---- idle prompt with blinking cursor ---------------------------------
+    text(PAD, y, f'<tspan class="g">root@{esc(USER)}</tspan><tspan class="m">:</tspan>'
+                 f'<tspan class="b">~</tspan><tspan class="m">$</tspan>', t[0], chars=len(f"root@{USER}:~$"))
+    cursor_x = PAD + len(f"root@{USER}:~$ ") * CHAR_W
+    parts.append(f'<g opacity="0">{show(t[0])}<rect x="{cursor_x:.1f}" y="{y - 13}" width="9" height="16" fill="{GREEN}">'
+                 f'<animate attributeName="opacity" values="1;0" keyTimes="0;0.5" calcMode="discrete" dur="1s" '
+                 f'repeatCount="indefinite"/></rect></g>')
     H = y + 24
+    cycle = t[0] + HOLD
+
+    def fmt(v):
+        return f"{v:.2f}".rstrip("0").rstrip(".") if isinstance(v, float) else str(v)
+
+    body = "\n".join(parts)
+    for i, (attr, frames) in enumerate(anims):
+        keys = ";".join(f"{min(f0 / cycle, 1):.4f}" for f0, _ in frames)
+        vals = ";".join(fmt(v) for _, v in frames)
+        body = body.replace(
+            f"@@A{i}@@",
+            f'<animate attributeName="{attr}" values="{vals}" keyTimes="{keys}" calcMode="discrete" '
+            f'dur="{cycle:.2f}s" repeatCount="indefinite"/>', 1)
 
     style = f"""
     .t {{ font: 14px {FONT}; fill: {TEXT}; white-space: pre; }}
     .s {{ font-size: 12px; }}
     .g {{ fill: {GREEN}; }} .b {{ fill: #3fb7ff; }} .m {{ fill: {MUTED}; }}
-    .d {{ fill: {DIM}; }} .dd {{ fill: #173d22; }}
-    .r {{ opacity: 0; animation: in .25s steps(2) forwards; }}
-    .cur {{ animation: in .1s forwards, blink 1s steps(1) infinite; }}
-    @keyframes in {{ to {{ opacity: 1; }} }}
-    @keyframes blink {{ 50% {{ opacity: 0; }} }}
+    .d {{ fill: {DIM}; }}
     """
     head = f"""<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Terminal-style GitHub stats for {esc(USER)}">
 <title>{esc(USER)} — GitHub stats</title>
 <defs>
-  <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#00ff41" opacity=".035"/></pattern>
+  <pattern id="lines" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="2" fill="#000" opacity=".18"/></pattern>
+  <linearGradient id="band" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#00ff41" stop-opacity="0"/><stop offset=".5" stop-color="#00ff41" stop-opacity=".06"/><stop offset="1" stop-color="#00ff41" stop-opacity="0"/></linearGradient>
   <radialGradient id="glow" cx="50%" cy="0%" r="80%"><stop offset="0" stop-color="#00ff41" stop-opacity=".07"/><stop offset="1" stop-color="#00ff41" stop-opacity="0"/></radialGradient>
 </defs>
 <style>{style}</style>
@@ -218,8 +282,10 @@ def render(user, repos, stars, langs, days):
 <circle cx="22" cy="18" r="5.5" fill="#ff5f56" opacity=".85"/><circle cx="40" cy="18" r="5.5" fill="#ffbd2e" opacity=".85"/><circle cx="58" cy="18" r="5.5" fill="#27c93f" opacity=".85"/>
 <text x="{W / 2}" y="22" text-anchor="middle" class="t s"><tspan class="m">root@{esc(USER)}: ~ — zsh — {W}x{H}</tspan></text>
 """
-    tail = f'<rect x="1" y="35" width="{W - 2}" height="{H - 36}" rx="9" fill="url(#scan)" pointer-events="none"/>\n</svg>\n'
-    return head + "\n".join(parts) + "\n" + tail
+    tail = (f'<rect x="1" y="35" width="{W - 2}" height="{H - 36}" fill="url(#lines)" pointer-events="none"/>\n'
+            f'<rect x="1" y="35" width="{W - 2}" height="120" fill="url(#band)" pointer-events="none">'
+            f'<animate attributeName="y" from="-80" to="{H}" dur="5s" repeatCount="indefinite"/></rect>\n</svg>\n')
+    return head + body + "\n" + tail
 
 
 def main():
