@@ -13,14 +13,14 @@ import sys
 import urllib.request
 
 USER = os.environ.get("STATS_USER", "esseeeeee")
-OUT = sys.argv[1] if len(sys.argv) > 1 else "assets/terminal-stats.svg"
+OUT = sys.argv[1] if len(sys.argv) > 1 else "assets/term-top.svg"
 TOKEN = os.environ.get("GITHUB_TOKEN", "")
 
 GREEN = "#00ff41"
 DIM = "#1f7a35"
 TEXT = "#c9d1d9"
 MUTED = "#6e7681"
-BG = "#0d1117"
+BG = "#0a0e0a"
 BORDER = "#1f3d24"
 LEVELS = ["#112117", "#0a4d1c", "#0b8a2e", "#00c932", "#00ff41"]
 FONT = "'Fira Code','JetBrains Mono',Consolas,'Courier New',monospace"
@@ -119,7 +119,7 @@ def render(user, repos, stars, langs, days):
 
     def prompt(y, cmd):
         """Prompt appears, then the command is typed character by character."""
-        head = f"root@{USER}:~$ "
+        head = "ashton@cebu:~$ "
         x0 = PAD + len(head) * CHAR_W
         start = t[0]
         frames = [(0, x0)]
@@ -130,8 +130,8 @@ def render(user, repos, stars, langs, days):
                      + at("width", [(f0, v - PAD + 2) for f0, v in frames]) + "</rect></clipPath>")
         parts.append(
             f'<g clip-path="url(#{cid})" opacity="0">{show(start)}'
-            f'<text x="{PAD}" y="{y}" xml:space="preserve" class="t" textLength="{len(head + cmd) * CHAR_W:.1f}" lengthAdjust="spacing"><tspan class="g">root@{esc(USER)}</tspan>'
-            f'<tspan class="m">:</tspan><tspan class="b">~</tspan><tspan class="m">$ </tspan>{esc(cmd)}</text></g>'
+            f'<text x="{PAD}" y="{y}" xml:space="preserve" class="t" textLength="{len(head + cmd) * CHAR_W:.1f}" lengthAdjust="spacing"><tspan class="pu">ashton@cebu</tspan>'
+            f'<tspan class="pm">:</tspan><tspan class="pt">~</tspan><tspan class="pm">$ </tspan><tspan class="g">{esc(cmd)}</tspan></text></g>'
         )
         # typing cursor rides along while typing
         if cmd:
@@ -147,8 +147,8 @@ def render(user, repos, stars, langs, days):
     last = max((d[0] for d in days if d[4] > 0), default="never")
 
     # ---- recon -------------------------------------------------------------
-    y = 70
-    prompt(y, f"./recon --target {USER}")
+    y = 78
+    prompt(y, f"top --user {USER}")
     y += LH
     label = f"[*] resolving github.com/{USER} "
     text(PAD, y, f'<tspan class="d">[*]</tspan> resolving github.com/{esc(USER)}', t[0], chars=len(label) - 1)
@@ -241,9 +241,9 @@ def render(user, repos, stars, langs, days):
     y += LH + 10
 
     # ---- idle prompt with blinking cursor ---------------------------------
-    text(PAD, y, f'<tspan class="g">root@{esc(USER)}</tspan><tspan class="m">:</tspan>'
-                 f'<tspan class="b">~</tspan><tspan class="m">$</tspan>', t[0], chars=len(f"root@{USER}:~$"))
-    cursor_x = PAD + len(f"root@{USER}:~$ ") * CHAR_W
+    text(PAD, y, f'<tspan class="pu">ashton@cebu</tspan><tspan class="pm">:</tspan>'
+                 f'<tspan class="pt">~</tspan><tspan class="pm">$</tspan>', t[0], chars=len("ashton@cebu:~$"))
+    cursor_x = PAD + len("ashton@cebu:~$ ") * CHAR_W
     parts.append(f'<g opacity="0">{show(t[0])}<rect x="{cursor_x:.1f}" y="{y - 13}" width="9" height="16" fill="{GREEN}">'
                  f'<animate attributeName="opacity" values="1;0" keyTimes="0;0.5" calcMode="discrete" dur="1s" '
                  f'repeatCount="indefinite"/></rect></g>')
@@ -266,6 +266,7 @@ def render(user, repos, stars, langs, days):
     .t {{ font: 14px {FONT}; fill: {TEXT}; white-space: pre; }}
     .s {{ font-size: 12px; }}
     .g {{ fill: {GREEN}; }} .b {{ fill: #3fb7ff; }} .m {{ fill: {MUTED}; }}
+    .pu {{ fill: #5ac8fa; }} .pm {{ fill: #8e8e93; }} .pt {{ fill: #bf5af2; }}
     .d {{ fill: {DIM}; }}
     """
     head = f"""<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Terminal-style GitHub stats for {esc(USER)}">
@@ -276,11 +277,11 @@ def render(user, repos, stars, langs, days):
   <radialGradient id="glow" cx="50%" cy="0%" r="80%"><stop offset="0" stop-color="#00ff41" stop-opacity=".07"/><stop offset="1" stop-color="#00ff41" stop-opacity="0"/></radialGradient>
 </defs>
 <style>{style}</style>
-<rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="10" fill="{BG}" stroke="{BORDER}"/>
+<rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="12" fill="{BG}" stroke="{BORDER}" stroke-width="2"/>
 <rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="10" fill="url(#glow)"/>
-<path d="M.5 34.5H{W - .5}" stroke="{BORDER}"/>
-<circle cx="22" cy="18" r="5.5" fill="#ff5f56" opacity=".85"/><circle cx="40" cy="18" r="5.5" fill="#ffbd2e" opacity=".85"/><circle cx="58" cy="18" r="5.5" fill="#27c93f" opacity=".85"/>
-<text x="{W / 2}" y="22" text-anchor="middle" class="t s"><tspan class="m">root@{esc(USER)}: ~ — zsh — {W}x{H}</tspan></text>
+<path d="M1 13 a12 12 0 0 1 12 -12 H{W - 13} a12 12 0 0 1 12 12 V40 H1Z" fill="#161b16"/>
+<circle cx="26" cy="21" r="6.5" fill="#ff5f57"/><circle cx="48" cy="21" r="6.5" fill="#febc2e"/><circle cx="70" cy="21" r="6.5" fill="#28c840"/>
+<text x="{W / 2}" y="26" text-anchor="middle" fill="#7d8a7f" font-size="13" font-family="Consolas,Menlo,'DejaVu Sans Mono','Courier New',monospace">ashton@cebu: ~/portfolio — zsh</text>
 """
     tail = (f'<rect x="1" y="35" width="{W - 2}" height="{H - 36}" fill="url(#lines)" pointer-events="none"/>\n'
             f'<rect x="1" y="35" width="{W - 2}" height="120" fill="url(#band)" pointer-events="none">'

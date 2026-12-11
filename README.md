@@ -18,42 +18,30 @@
 
 ---
 
-### `> cat whoami.json`
-
-```json
-{
-  "name": "Ashton N. Ruiz",
-  "handle": "esseeeeee",
-  "location": "Cebu City, Philippines",
-  "education": "BS Information Technology @ Cebu Institute of Technology - University",
-  "focus": ["IT support", "networking", "web development"],
-  "hardware": ["PC assembly", "troubleshooting", "electrical wiring"],
-  "status": "open_to_work",
-  "motto": "it is what it is"
-}
-```
-
-### `> ls ~/languages-and-tools --learned-in=university`
-
 <p align="center">
-  <img src="https://skillicons.dev/icons?i=html,css,js,c,php,java,kotlin,py,react,tailwind,git,mysql,supabase,figma&perline=7&theme=dark" alt="HTML, CSS, JavaScript, C, PHP, Java, Kotlin, Python, React, Tailwind CSS, Git, MySQL, Supabase, Figma" />
+  <img width="100%" src="./assets/term-whoami.svg" alt="$ cat whoami.json: Ashton N. Ruiz, BS Information Technology @ Cebu Institute of Technology - University, Cebu City, open to work" />
 </p>
 
-### `> ./projects --featured`
-
-| `pid` | repo | about | stack |
-|:---:|---|---|:---:|
-| `001` | [**Jack-n-Poy**](https://github.com/esseeeeee/Jack-n-Poy) | rock-paper-scissors (jack-en-poy) desktop game vs the computer | `java` `swing` |
-| `002` | [**JAVA-CALCULATOR**](https://github.com/esseeeeee/JAVA-CALCULATOR) | GUI calculator built with an interface + subclass design | `java` `swing` |
-| `003` | [**MELODIFY**](https://github.com/esseeeeee/MELODIFY) | music library app: search, genre filters, playlists, song pages | `react` `vite` `tailwind` |
-| `004` | [**PrintQueue**](https://github.com/esseeeeee/PrintQueue-Ruiz-Ashton-G5) | student printing & document pickup portal with role-based dashboards | `django` `python` `supabase` |
-| `005` | [**SHROME**](https://github.com/esseeeeee/SHROME) | clothing brand website with product filters, quick view and bag counter | `react` `css` |
-| `006` | [**OOP2D-Game**](https://github.com/M0BIUS1/OOP2D-Game) | 2D tile-based game built with a team for OOP class | `java` |
-
-### `> top --user esseeeeee`
+<p align="center">
+  <img width="100%" src="./assets/term-stack.svg" alt="$ ls ~/languages-and-tools: html, css, javascript, c, php, java, kotlin, python, react, tailwind, git, mysql, supabase, figma" />
+</p>
 
 <p align="center">
-  <img width="100%" src="./assets/terminal-stats.svg" alt="Terminal-style GitHub stats: repos, stars, contributions, streak, top languages and a 52-week activity grid" />
+  <img width="100%" src="./assets/term-projects.svg" alt="$ ./projects --featured: Jack-n-Poy, JAVA-CALCULATOR, MELODIFY, PrintQueue, SHROME, OOP2D-Game" />
+</p>
+
+<p align="center">
+  <code>open &gt;</code>
+  <a href="https://github.com/esseeeeee/Jack-n-Poy"><code>Jack-n-Poy</code></a>
+  <a href="https://github.com/esseeeeee/JAVA-CALCULATOR"><code>JAVA-CALCULATOR</code></a>
+  <a href="https://github.com/esseeeeee/MELODIFY"><code>MELODIFY</code></a>
+  <a href="https://github.com/esseeeeee/PrintQueue-Ruiz-Ashton-G5"><code>PrintQueue</code></a>
+  <a href="https://github.com/esseeeeee/SHROME"><code>SHROME</code></a>
+  <a href="https://github.com/M0BIUS1/OOP2D-Game"><code>OOP2D-Game</code></a>
+</p>
+
+<p align="center">
+  <img width="100%" src="./assets/term-top.svg" alt="$ top --user esseeeeee: repos, stars, contributions, streak, top languages and a 52-week activity grid" />
 </p>
 
 ---
