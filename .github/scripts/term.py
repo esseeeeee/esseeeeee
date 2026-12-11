@@ -105,3 +105,16 @@ def render(steps, label, title):
 <rect x="2" y="41" width="{W - 4}" height="120" fill="url(#scan)"><animate attributeName="y" from="-80" to="{H}" dur="5s" repeatCount="indefinite"/></rect>
 </svg>
 """
+
+
+def heading(cmd):
+    """A README-style heading ('> command' on a dark pill) with green text."""
+    text = "> " + cmd
+    cw, size, h = 11.0, 20, 40
+    w = len(text) * cw + 24
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w:.0f}" height="{h}" viewBox="0 0 {w:.0f} {h}" '
+            f'role="img" aria-label="{html.escape(text)}"><title>{html.escape(text)}</title>'
+            f'<rect x="0" y="2" width="{w:.0f}" height="{h - 4}" rx="7" fill="#1b211b" stroke="#1f3d24"/>'
+            f'<text x="12" y="{h / 2 + 7}" fill="#00ff41" font-size="{size}" font-weight="700" font-family="{FONT}" '
+            f'textLength="{len(text) * cw:.0f}" lengthAdjust="spacingAndGlyphs" xml:space="preserve">'
+            f'{_nb(text)}</text></svg>\n')

@@ -11,7 +11,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
-from term import C, render  # noqa: E402
+from term import C, heading, render  # noqa: E402
 
 OUT = "assets"
 
@@ -95,4 +95,9 @@ if __name__ == "__main__":
     for name, fn in (("term-json.svg", whoami),):
         with open(os.path.join(OUT, name), "w", encoding="utf-8", newline="\n") as f:
             f.write(fn())
+        print("wrote", os.path.join(OUT, name))
+    for name, cmd in (("h-languages.svg", "ls ~/languages-and-tools --learned-in=university"),
+                      ("h-projects.svg", "./projects --featured")):
+        with open(os.path.join(OUT, name), "w", encoding="utf-8", newline="\n") as f:
+            f.write(heading(cmd))
         print("wrote", os.path.join(OUT, name))

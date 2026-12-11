@@ -22,13 +22,13 @@
   <img width="100%" src="./assets/term-json.svg" alt="$ cat whoami.json: Ashton N. Ruiz, BS Information Technology @ Cebu Institute of Technology - University, Cebu City, open to work" />
 </p>
 
-### `> ls ~/languages-and-tools --learned-in=university`
+<img src="./assets/h-languages.svg" alt="> ls ~/languages-and-tools --learned-in=university" />
 
 <p align="center">
   <img src="https://skillicons.dev/icons?i=html,css,js,c,php,java,kotlin,py,react,tailwind,git,mysql,supabase,figma&perline=7&theme=dark" alt="HTML, CSS, JavaScript, C, PHP, Java, Kotlin, Python, React, Tailwind CSS, Git, MySQL, Supabase, Figma" />
 </p>
 
-### `> ./projects --featured`
+<img src="./assets/h-projects.svg" alt="> ./projects --featured" />
 
 | `pid` | repo | about | stack |
 |:---:|---|---|:---:|
